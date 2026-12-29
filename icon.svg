@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="36%" r="78%">
+      <stop offset="0%" stop-color="#16305E"/>
+      <stop offset="48%" stop-color="#0B0E14"/>
+      <stop offset="100%" stop-color="#06080D"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity=".62"/>
+      <stop offset="55%" stop-color="#3B82F6" stop-opacity=".16"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#BFDBFE"/>
+      <stop offset="38%" stop-color="#60A5FA"/>
+      <stop offset="72%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#DBEAFE"/>
+      <stop offset="100%" stop-color="#60A5FA"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="238" fill="url(#halo)"/>
+  <circle cx="256" cy="256" r="216" fill="none" stroke="#60A5FA" stroke-opacity=".34" stroke-width="6" stroke-dasharray="3 19" stroke-linecap="round"/>
+  <g stroke="#93C5FD" stroke-width="15" stroke-linecap="round">
+    <path d="M256 64v30"/>
+    <path d="M256 418v30"/>
+    <path d="M64 256h30"/>
+    <path d="M418 256h30"/>
+  </g>
+  <circle cx="256" cy="256" r="150" fill="none" stroke="url(#ring)" stroke-width="38"/>
+  <circle cx="256" cy="256" r="92" fill="url(#halo)"/>
+  <path d="M256 160 C263 224 288 249 352 256 C288 263 263 288 256 352 C249 288 224 263 160 256 C224 249 249 224 256 160 Z" fill="url(#spark)"/>
+</svg>
