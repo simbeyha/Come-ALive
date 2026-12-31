@@ -65,24 +65,67 @@ body.detail #nav{display:none}
 .mpill.on{background:var(--blue-btn);border-color:var(--blue-btn);color:#fff}
 .hintline{font-size:13px;color:var(--muted);text-align:center;margin:14px 0 0}
 
-/* ---------- DAYS list ---------- */
+/* ---------- DAYS — game HUD ---------- */
+.hud{background-color:#111722;background-image:linear-gradient(180deg,#141B2A,#101622);border:1px solid var(--line);border-radius:18px;padding:12px 14px 13px;margin:2px 0 10px}
+.hudrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.hudstat{font-size:13.5px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hudstat b{font-size:19px;font-weight:800;margin:0 1px}
+.hudstat.fire b{color:#FDBA74}
+.hudstat.done b{color:var(--sky2)}
+.yearbar{height:8px;border-radius:99px;background:#1B2230;border:1px solid var(--line);overflow:hidden;margin-top:9px}
+.yearbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2563EB,#3B82F6 55%,#22D3EE);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+
+/* ---------- DAYS — chapter + winding map ---------- */
 .mblock{scroll-margin-top:118px}
-.mhead{font-size:13px;font-weight:800;color:var(--muted);padding:12px 2px 8px}
-.mlist{display:flex;flex-direction:column;gap:8px}
-.drow{display:flex;align-items:center;gap:12px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:11px 14px;min-height:64px;scroll-margin-top:118px;}
-.drow:active{transform:scale(.99)}
-.drow.today{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
-.dnum{flex:0 0 auto;font-variant-numeric:tabular-nums;font-size:13px;font-weight:800;color:var(--sky);min-width:60px;letter-spacing:.01em}
-.dmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-.ddate{font-size:16px;font-weight:700}
-.ddate b{font-weight:700;color:var(--ink2)}
-.ddate b.sunwd{color:var(--warn)}
-.dsub{font-size:12.5px;color:var(--muted)}
-.suntag{font-size:12.5px;color:var(--warn);font-weight:700}
-.nowtag{display:inline-block;margin-left:6px;font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--blue-btn);border-radius:999px;padding:1px 7px;vertical-align:2px}
-.dbadge{flex:0 0 auto;font-size:13px;font-weight:800;color:var(--ink2);background:var(--surface2);border-radius:999px;padding:6px 10px;min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
-.dbadge.part{color:var(--sky2)}
-.dbadge.done{background:var(--blue-btn);color:#fff}
+.chapter{display:flex;flex-direction:column;gap:2px;background-color:#121927;background-image:linear-gradient(180deg,#161D2C,#111722);border:1px solid #2A3A57;border-radius:18px;padding:11px 14px;margin:6px 0 0}
+.chline{display:flex;align-items:baseline;gap:8px}
+.chnum{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--sky)}
+.chmon{font-size:19px;font-weight:800;color:var(--ink)}
+.chcount{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.chsub{margin:0;font-size:12.5px;color:var(--muted);font-weight:600;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.map{position:relative;width:100%;margin:2px 0 0}
+.map-path{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.seg{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.seg.off{stroke:#243046;stroke-width:6}
+.seg-halo{fill:none;stroke:#3B82F6;stroke-width:18;opacity:.22;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.seg-halo.gold{stroke:#F59E0B}
+.seg.on{stroke:#3B82F6;stroke-width:5.5}
+.seg.on.gold{stroke:#F59E0B}
+
+.node{position:absolute;display:flex;flex-direction:column;align-items:center;gap:5px;width:104px;padding:0;transform:translate(-50%,-31px);scroll-margin-top:126px;z-index:2;-webkit-user-select:none;user-select:none}
+.nwrap{position:relative;display:flex;align-items:center;justify-content:center;width:62px;height:62px}
+.nbtn{position:relative;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;transition:transform .08s ease}
+.node.sunday .nwrap{width:64px;height:64px}
+.node.sunday .nbtn{width:64px;height:64px;border-radius:20px}
+.node:active .nbtn{transform:translateY(3px)}
+/* upcoming — obsidian 3D bevel */
+.node.todo .nbtn,.node.part .nbtn{background-color:#182031;background-image:linear-gradient(180deg,#1E2839,#131A27);border:1px solid #2C3950;color:#A9B7CC;box-shadow:0 5px 0 #090C12,inset 0 1px 0 rgba(255,255,255,.07)}
+.node.sunday.todo .nbtn{color:#E4A33C}
+.node.part .nbtn{color:#BFDBFE}
+/* in-progress progress ring */
+.ring{position:absolute;left:50%;top:50%;width:80px;height:80px;transform:translate(-50%,-50%);overflow:visible;pointer-events:none}
+.ring-bg{fill:none;stroke:#263043;stroke-width:4.5}
+.ring-fg{fill:none;stroke:#3B82F6;stroke-width:4.5;stroke-linecap:round;filter:drop-shadow(0 0 3px rgba(59,130,246,.75));transition:stroke-dashoffset .5s ease}
+/* completed — glowing blue-to-cyan 3D */
+.node.done .nbtn{background-color:#3B82F6;background-image:linear-gradient(180deg,#7DD3FC 0%,#3B82F6 45%,#2563EB 100%);border:1px solid #93C5FD;color:#fff;font-size:30px;font-weight:900;line-height:1;text-shadow:0 1px 2px rgba(13,42,92,.45);box-shadow:0 5px 0 #1D4ED8,0 0 22px rgba(59,130,246,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.node.done:active .nbtn{transform:translateY(3px);box-shadow:0 2px 0 #1D4ED8,0 0 22px rgba(59,130,246,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.node.sunday.done .nbtn{border:3px solid #F59E0B;box-shadow:0 5px 0 #1D4ED8,0 0 0 2px rgba(245,158,11,.28),0 0 26px rgba(245,158,11,.5),inset 0 1px 0 rgba(255,255,255,.4)}
+.spark{position:absolute;top:-5px;right:-5px;color:#FDE68A;font-size:15px;line-height:1;text-shadow:0 0 8px rgba(245,158,11,.9);pointer-events:none;z-index:2}
+/* today / next active — pulsing halo + bobbing pill */
+.node.active .nwrap::before{content:'';position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:2px solid rgba(59,130,246,.65);animation:pulseHalo 2s ease-out infinite;pointer-events:none}
+.node.sunday.active .nwrap::before{border-radius:24px;width:78px;height:78px;margin:-39px 0 0 -39px}
+@keyframes pulseHalo{0%{transform:scale(.86);opacity:.9}70%{transform:scale(1.22);opacity:0}100%{transform:scale(1.22);opacity:0}}
+.nowpill{position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%);animation:bobPill 1.5s ease-in-out infinite alternate;white-space:nowrap;pointer-events:none;z-index:3}
+.nowpill i{position:relative;display:block;font-style:normal;font-size:11.5px;font-weight:900;letter-spacing:.06em;color:#fff;background:var(--blue-btn);border-radius:999px;padding:4px 10px 5px;box-shadow:0 2px 0 #1E40AF,0 0 14px rgba(59,130,246,.55)}
+.nowpill i::after{content:'';position:absolute;left:50%;bottom:-3px;width:7px;height:7px;margin-left:-3.5px;background:inherit;transform:rotate(45deg);border-radius:1px}
+.nowpill.next i{background:#F59E0B;color:#151004;box-shadow:0 2px 0 #B45309,0 0 14px rgba(245,158,11,.5)}
+@keyframes bobPill{from{transform:translate(-50%,0)}to{transform:translate(-50%,-4px)}}
+/* node label */
+.nlab{font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.25;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:center}
+.node.done .nlab{color:var(--sky2)}
+.node.today .nlab{color:var(--ink2)}
+.node.sunday .nlab{color:#E4A33C}
+.nmpill{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:#2563EB;border-radius:999px;padding:1px 6px 2px;margin-right:3px;letter-spacing:.02em}
 
 /* ---------- sub header (detail screens) ---------- */
 .subhead{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0;min-height:62px}
@@ -118,7 +161,21 @@ body.detail #nav{display:none}
 .t-status{flex:0 0 auto;display:flex;align-items:center;gap:8px}
 .resttag{font-size:12px;font-weight:700;color:var(--muted);background:var(--surface2);border-radius:999px;padding:5px 9px;white-space:nowrap}
 .tcheck{width:26px;height:26px;border-radius:50%;border:2px solid #3a4659;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff}
-.track.done .tcheck{background:var(--blue-btn);border-color:var(--blue-btn)}
+.track.done{border-color:#3B82F6;background-color:#131E36;background-image:linear-gradient(180deg,#182B4E,#121B30);box-shadow:0 0 0 1px rgba(59,130,246,.35) inset,0 0 18px rgba(59,130,246,.16)}
+.track.done .t-name{color:#fff}
+.track.done .t-sub{color:var(--sky2)}
+.track.done .tcheck{background-color:var(--blue-btn);background-image:linear-gradient(180deg,#60A5FA,#2563EB);border-color:#93C5FD;box-shadow:0 0 0 3px rgba(59,130,246,.25)}
+/* day progress header */
+.dayprog{background-color:#131A29;background-image:linear-gradient(180deg,#151D2D,#111723);border:1px solid #2A3A57;border-radius:16px;padding:11px 14px 12px;margin:0 0 10px}
+.dprow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.dplab{font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.dppct{font-size:13px;font-weight:800;color:var(--sky);font-variant-numeric:tabular-nums}
+.dpbar{height:10px;border-radius:99px;background:#1B2230;border:1px solid var(--line);overflow:hidden}
+.dpbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2563EB,#3B82F6,#60A5FA);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.dayprog.clear{border-color:#8A6414;background-color:#151C2E;background-image:linear-gradient(180deg,#1A2136,#131A2A);box-shadow:0 0 24px rgba(245,158,11,.12)}
+.dayprog.clear .dplab{color:#FBBF24;text-shadow:0 0 14px rgba(245,158,11,.45)}
+.dayprog.clear .dppct{color:#FDE68A}
+.dayprog.clear .dpbar i{background:linear-gradient(90deg,#2563EB 0%,#3B82F6 32%,#60A5FA 58%,#FBBF24 84%,#F59E0B 100%);box-shadow:0 0 12px rgba(59,130,246,.6)}
 .chev{color:var(--muted);font-size:20px;line-height:1}
 
 /* ---------- track detail ---------- */
@@ -255,9 +312,32 @@ select{appearance:none;-webkit-appearance:none;background-color:var(--surface);b
 #updbanner.show{display:flex}
 #updbanner button{min-height:40px;padding:0 14px;border-radius:10px;background:#fff;color:#1D4ED8;font-weight:800;font-size:13px;flex:0 0 auto}
 
+/* ---------- DAY CLEAR celebration ---------- */
+body.modal-open{overflow:hidden}
+#clearRoot{position:fixed;inset:0;z-index:90;display:none}
+#clearRoot.show{display:block}
+.clear-back{position:absolute;inset:0;background-color:rgba(5,8,14,.86);background-image:radial-gradient(circle at 50% 42%,rgba(37,99,235,.28),rgba(5,8,14,.86) 62%);animation:clearFade .22s ease both}
+#clearCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.clearcard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(336px,calc(100vw - 36px));max-height:calc(100vh - 32px);overflow:auto;background-color:#101827;background-image:linear-gradient(180deg,#17233C 0%,#101827 60%,#0D1420 100%);border:1px solid #2F4E86;border-radius:28px;padding:26px 20px 20px;text-align:center;box-shadow:0 28px 70px rgba(0,0,0,.65),0 0 0 1px rgba(59,130,246,.28),0 0 70px rgba(59,130,246,.3);animation:clearPop .42s cubic-bezier(.2,1.35,.3,1) both}
+.clear-close{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:14px;color:var(--muted);font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center}
+.clear-close:active{background:var(--surface2)}
+.clear-medal{width:88px;height:88px;border-radius:50%;margin:4px auto 14px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;line-height:1;color:#fff;background-color:#2563EB;background-image:linear-gradient(180deg,#7DD3FC 0%,#3B82F6 42%,#2563EB 100%);border:3px solid #F59E0B;box-shadow:0 6px 0 #1D4ED8,0 0 40px rgba(59,130,246,.65),0 0 22px rgba(245,158,11,.35),inset 0 2px 0 rgba(255,255,255,.4);animation:medalPop .6s cubic-bezier(.2,1.5,.3,1) both}
+.clear-kicker{margin:0;font-size:14px;font-weight:900;letter-spacing:.16em;color:var(--sky)}
+.clearcard h2{margin:4px 0 10px;font-size:24px;font-weight:900;letter-spacing:.01em;color:var(--ink)}
+.clear-streak{display:inline-block;font-size:14px;font-weight:800;color:#FDE68A;background:rgba(245,158,11,.13);border:1px solid rgba(245,158,11,.5);border-radius:999px;padding:6px 14px;margin:0 0 12px;font-variant-numeric:tabular-nums}
+.clear-streak b{font-size:16px;font-weight:900;color:#FEF3C7}
+.clear-cats{font-size:14px;font-weight:700;color:#DCE6F5;margin:0 0 4px}
+.clear-cats b{color:#FBBF24;font-weight:900;margin-left:1px}
+.clear-cats .sep{color:var(--muted)}
+.clear-date{font-size:12.5px;color:var(--muted);margin:0 0 16px}
+.clear-btns{display:flex;flex-direction:column;gap:8px}
+.clear-btns .btn{width:100%;min-height:50px;font-size:15px}
+@keyframes clearFade{from{opacity:0}to{opacity:1}}
+@keyframes clearPop{from{opacity:0;transform:translate(-50%,-46%) scale(.86)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes medalPop{0%{transform:scale(.4) rotate(-18deg);opacity:0}60%{transform:scale(1.12) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+
 @media (max-width:340px){
   #main{padding-left:12px;padding-right:12px}
-  .dnum{min-width:52px;font-size:12px}
   .grow .area,.ghead .area{flex:0 0 72px}
   .mrow{grid-template-columns:64px 1fr}
 }
@@ -271,6 +351,7 @@ select{appearance:none;-webkit-appearance:none;background-color:var(--surface);b
 <main id="main"></main>
 <nav id="nav" aria-label="주요 탭"></nav>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="clearRoot"></div>
 <script>
 (function(){
 'use strict';
@@ -454,13 +535,61 @@ function isDone(t, n){
   if(t.mode === 'publish') return !!m.timeDone;
   return false;
 }
-function daySummary(n){
-  var ts = tracks().filter(function(t){ return isActive(t, n); });
-  var done = 0;
-  ts.forEach(function(t){ if(isDone(t, n)) done++; });
-  return {total: ts.length, done: done};
+function daySummary(n){ return dayStateWith(tracks(), n); }
+function readMeta(n, tid){
+  try{ var r = localStorage.getItem(P + 't:' + n + ':' + tid); return r ? JSON.parse(r) : null; }
+  catch(e){ return null; }
 }
+function metaIsDone(t, m){
+  var tasks = (m && Array.isArray(m.tasks)) ? m.tasks : [];
+  var allDone = tasks.length > 0 && tasks.every(function(x){ return x.done; });
+  if(t.mode === 'study') return allDone;
+  if(t.mode === 'business') return !!(m && m.timeDone) && (tasks.length === 0 || tasks.every(function(x){ return x.done; }));
+  if(t.mode === 'publish') return !!(m && m.timeDone);
+  return false;
+}
+function dayStateWith(ts, n){
+  var total = 0, done = 0, wd = wdOf(n);
+  for(var i = 0; i < ts.length; i++){
+    var t = ts[i]; var m = readMeta(n, t.id);
+    var active = (m && m.on === true) ? true : (m && m.on === false) ? false : !!t.wd[wd];
+    if(!active) continue;
+    total++;
+    if(metaIsDone(t, m)) done++;
+  }
+  return {total: total, done: done};
+}
+function isCompleteDay(n){ var s = daySummary(n); return s.total > 0 && s.done === s.total; }
 function pct(a, b){ if(!b) return 0; return Math.round(a / b * 100); }
+/* whole-year scan: completed days + per-day complete flags (index = day 1..365) */
+function yearStats(){
+  var ts = tracks();
+  var flags = new Uint8Array(366);
+  var complete = 0;
+  for(var n = 1; n <= 365; n++){
+    var s = dayStateWith(ts, n);
+    if(s.total > 0 && s.done === s.total){ flags[n] = 1; complete++; }
+  }
+  return {complete: complete, flags: flags};
+}
+function firstIncomplete(flags){
+  for(var n = 1; n <= 365; n++) if(!flags[n]) return n;
+  return null;
+}
+/* current streak: anchored at today (or yesterday if today is not finished yet); before 2027 = in-order run from Day 1 */
+function currentStreak(flags){
+  var td = todayDay();
+  var c = 0, n;
+  if(td == null){ for(n = 1; n <= 365 && flags[n]; n++) c++; return c; }
+  var end = flags[td] ? td : td - 1;
+  for(n = end; n >= 1 && flags[n]; n--) c++;
+  return c;
+}
+function streakEndingAt(n){
+  var c = 0, k = n;
+  while(k >= 1 && isCompleteDay(k)){ c++; k--; }
+  return c;
+}
 
 function trackWeekStats(t, wk){
   var days = weekDays(wk);
@@ -512,11 +641,33 @@ var S = {
 };
 
 /* ============================================================
-   VIEW: DAYS (lazy by month)
+   VIEW: DAYS — Duolingo-style winding game map (lazy by month)
+   Map geometry lives in a 360-unit wide space; the .map box keeps
+   the 360:H aspect ratio, so nodes (left/top %) sit exactly on the
+   SVG curve at any screen width.
    ============================================================ */
+var MAP_W = 360, MAP_XC = 180, MAP_XR = 268, MAP_XL = 92, MAP_Y0 = 86, MAP_ROW = 104, MAP_PADB = 70;
+var RING_R = 36, RING_C = 2 * Math.PI * RING_R;
+var STAR_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path d="M12 2.4l3 6 6.6.9-4.8 4.7 1.2 6.6L12 17.5 6 20.6l1.2-6.6L2.4 9.3 9 8.4z" fill="currentColor"/></svg>';
+
+function hudHTML(ys, streak){
+  var p = (ys.complete / 365 * 100).toFixed(2);
+  return '<section class="hud" aria-label="2027 진행 현황">' +
+    '<div class="hudrow">' +
+      '<span class="hudstat fire"><span aria-hidden="true">🔥</span> <b id="streakVal">' + streak + '</b>일 연속</span>' +
+      '<span class="hudstat done"><span aria-hidden="true">✓</span> <b id="doneVal">' + ys.complete + '</b> / 365 완료</span>' +
+    '</div>' +
+    '<div class="yearbar" role="progressbar" aria-valuemin="0" aria-valuemax="365" aria-valuenow="' + ys.complete + '" aria-label="올해 완료한 날"><i id="yearBarFill" style="width:' + p + '%"></i></div>' +
+  '</section>';
+}
+
 function daysHTML(){
   var td = todayDay();
-  var h = '<header class="topbar"><div class="brand"><img src="icon.svg" alt=""><span>COME ALIVE</span></div><span class="ver">v3</span></header>';
+  var ys = yearStats();
+  var streak = currentStreak(ys.flags);
+  var activeDay = td != null ? td : firstIncomplete(ys.flags);
+  var h = '<header class="topbar"><div class="brand"><img src="icon.svg" alt=""><span>COME ALIVE</span></div><span class="ver">v3.1</span></header>';
+  h += hudHTML(ys, streak);
   h += '<nav class="monthbar" aria-label="월 선택">';
   h += '<button type="button" class="mpill" data-act="jumpToday">오늘</button>';
   for(var m = 1; m <= 12; m++){
@@ -525,29 +676,93 @@ function daysHTML(){
   h += '</nav>';
   h += '<div class="daylist" id="daylist">';
   var ms = Object.keys(S.months).map(Number).sort(function(a,b){ return a-b; });
-  for(var i = 0; i < ms.length; i++) h += monthHTML(ms[i], td);
+  for(var i = 0; i < ms.length; i++) h += monthHTML(ms[i], td, activeDay);
   h += '</div>';
   if(td == null) h += '<p class="hintline">2027년은 아직 시작 전이에요 · Day 1 = 1월 1일 금요일</p>';
   return h;
 }
 
-function monthHTML(m, td){
-  var first = firstDayOfMonth(m), last = lastDayOfMonth(m);
-  var h = '<section class="mblock" data-month="' + m + '" id="m' + m + '"><div class="mhead">2027 · ' + m + '월</div><div class="mlist">';
-  for(var n = first; n <= last; n++){
-    var wd = wdOf(n), s = daySummary(n), isToday = (n === td);
-    var complete = s.total > 0 && s.done === s.total;
-    var wdCls = wd === 0 ? 'sunwd' : '';
-    h += '<button type="button" class="drow' + (isToday ? ' today' : '') + (complete ? ' complete' : '') + '" data-act="openDay" data-day="' + n + '" id="d' + n + '">';
-    h +=   '<span class="dnum">DAY ' + pad3(n) + '</span>';
-    h +=   '<span class="dmain">';
-    h +=     '<span class="ddate">' + fmtMD(n) + ' <b class="' + wdCls + '">' + WD[wd] + '</b>' + (isToday ? '<em class="nowtag">오늘</em>' : '') + '</span>';
-    if(wd === 0) h += '<span class="suntag">일요일 주간 점검</span>';
-    else h += '<span class="dsub">' + s.total + '개 활성</span>';
-    h +=   '</span>';
-    h +=   '<span class="dbadge' + (complete ? ' done' : (s.done > 0 ? ' part' : '')) + '">' + (complete ? '✓ 완료' : (s.done + '/' + s.total)) + '</span>';
-    h += '</button>';
+/* S-curve column: center → right → center → left (repeats cleanly) */
+function nodeX(k){
+  var p = k % 4;
+  return p === 0 ? MAP_XC : (p === 1 ? MAP_XR : (p === 2 ? MAP_XC : MAP_XL));
+}
+
+/* Catmull-Rom spline → cubic Bézier segment for the pair pts[i] → pts[i+1] */
+function crSegD(pts, i){
+  var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+  var c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+  var c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+  return 'M' + p1.x + ' ' + p1.y + 'C' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ' ' + p2.x + ' ' + p2.y;
+}
+
+function nodeHTML(st, pt, H){
+  var n = st.n, wd = wdOf(n), d = dateOfDay(n);
+  var dateTxt = (d.getMonth() + 1) + '/' + d.getDate() + ' ' + WD[wd];
+  var cls = 'node' + (st.complete ? ' done' : st.part ? ' part' : ' todo') + (st.sunday ? ' sunday' : '') + (st.active ? ' active' : '') + (st.today ? ' today' : '');
+  var stateTxt = st.complete ? '완료' : (st.total ? st.done + '/' + st.total + ' 완료' : '활성 트랙 없음');
+  var aria = 'DAY ' + n + ' · ' + fmtMD(n) + ' ' + WD[wd] + '요일' + (st.sunday ? ' · 주간 점검' : '') + ' · ' + stateTxt;
+  var h = '<button type="button" class="' + cls + '" data-act="openDay" data-day="' + n + '" id="d' + n + '" style="left:' + (pt.x / MAP_W * 100).toFixed(3) + '%;top:' + (pt.y / H * 100).toFixed(3) + '%" aria-label="' + esc(aria) + '">';
+  h += '<span class="nwrap">';
+  if(st.active) h += '<span class="nowpill' + (st.today ? '' : ' next') + '"><i>' + (st.today ? 'DAY ' + n : '시작') + '</i></span>';
+  if(st.complete){
+    h += '<span class="nbtn">✓</span>';
+    if(st.sunday) h += '<span class="spark" aria-hidden="true">✦</span>';
+  } else if(st.part){
+    var dash = RING_C * (1 - st.pct / 100);
+    h += '<svg class="ring" viewBox="0 0 80 80" aria-hidden="true" focusable="false">' +
+      '<circle class="ring-bg" cx="40" cy="40" r="' + RING_R + '"/>' +
+      '<circle class="ring-fg" cx="40" cy="40" r="' + RING_R + '" stroke-dasharray="' + RING_C.toFixed(2) + '" stroke-dashoffset="' + dash.toFixed(2) + '" transform="rotate(-90 40 40)"/></svg>';
+    h += '<span class="nbtn">' + st.pct + '%</span>';
+  } else {
+    h += '<span class="nbtn">' + (st.sunday ? STAR_SVG : 'D' + n) + '</span>';
   }
+  h += '</span>';
+  if(st.part){
+    h += '<span class="nlab"><b class="nmpill">' + st.done + '/' + st.total + '</b>' + dateTxt + '</span>';
+  } else {
+    h += '<span class="nlab">' + dateTxt + (st.sunday ? ' · 주간 점검' : '') + '</span>';
+  }
+  h += '</button>';
+  return h;
+}
+
+function monthHTML(m, td, activeDay){
+  var first = firstDayOfMonth(m), last = lastDayOfMonth(m);
+  var count = last - first + 1;
+  var H = MAP_Y0 + (count - 1) * MAP_ROW + MAP_PADB;
+  var pm = plan().monthly[m - 1] || {};
+  var sub = [pm.study, pm.biz].filter(function(x){ return x && String(x).trim(); }).join(' · ');
+  var pts = [], sts = [], completeDays = 0;
+  for(var k = 0; k < count; k++){
+    var n = first + k;
+    var s = daySummary(n);
+    var total = s.total, done = s.done;
+    var complete = total > 0 && done === total;
+    if(complete) completeDays++;
+    pts.push({x: nodeX(k), y: MAP_Y0 + k * MAP_ROW});
+    sts.push({n: n, total: total, done: done, complete: complete, part: !complete && done > 0,
+              pct: total ? Math.round(done / total * 100) : 0, sunday: wdOf(n) === 0, today: n === td, active: n === activeDay});
+  }
+  var h = '<section class="mblock" data-month="' + m + '" id="m' + m + '">';
+  h += '<div class="chapter"><div class="chline"><span class="chnum">CHAPTER ' + (m < 10 ? '0' + m : m) + '</span><b class="chmon">' + m + '월</b><span class="chcount">' + completeDays + '/' + count + ' 완료</span></div>';
+  if(sub) h += '<p class="chsub">' + esc(sub) + '</p>';
+  h += '</div>';
+  h += '<div class="map" data-map="' + m + '" style="aspect-ratio:' + MAP_W + ' / ' + H + '">';
+  var svg = '<svg class="map-path" viewBox="0 0 ' + MAP_W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true" focusable="false">';
+  for(var i = 0; i < pts.length - 1; i++){
+    var d = crSegD(pts, i);
+    var src = sts[i];
+    if(src.complete){
+      var gold = src.sunday ? ' gold' : '';
+      svg += '<path class="seg-halo' + gold + '" d="' + d + '"/><path class="seg on' + gold + '" d="' + d + '"/>';
+    } else {
+      svg += '<path class="seg off" d="' + d + '"/>';
+    }
+  }
+  svg += '</svg>';
+  h += svg;
+  for(var j = 0; j < sts.length; j++) h += nodeHTML(sts[j], pts[j], H);
   h += '</div></section>';
   return h;
 }
@@ -587,10 +802,21 @@ function trackCard(t, n){
   return h;
 }
 
+function dayProgressHTML(n){
+  var s = daySummary(n);
+  var p = s.total ? Math.round(s.done / s.total * 100) : 0;
+  var clear = s.total > 0 && s.done === s.total;
+  var h = '<div class="dayprog' + (clear ? ' clear' : '') + '" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + p + '" aria-label="DAY 진행률">';
+  h += '<div class="dprow"><span class="dplab">' + (clear ? '100% DAY CLEAR!' : '완료 ' + s.done + ' / ' + s.total) + '</span><span class="dppct">' + (clear ? '✓' : p + '%') + '</span></div>';
+  h += '<div class="dpbar"><i style="width:' + p + '%"></i></div></div>';
+  return h;
+}
+
 function dayHTML(){
   var n = S.day, wd = wdOf(n);
   var h = '<header class="subhead"><button type="button" class="backbtn" data-act="back" aria-label="뒤로">‹</button>';
   h += '<div class="subtitle"><span class="subnum">DAY ' + pad3(n) + '</span><h1>' + fmtMD(n) + ' ' + WD[wd] + '요일</h1></div></header>';
+  h += dayProgressHTML(n);
   if(wd === 0){
     h += '<button type="button" class="sunbanner" data-act="gotoWeek" data-week="' + weekOfDay(n) + '"><span>일요일 주간 점검</span><b>이번 주 결산 보기 ›</b></button>';
   }
@@ -799,7 +1025,7 @@ function planHTML(){
    ============================================================ */
 function setupHTML(){
   var ts = tracks();
-  var h = '<header class="pagetop"><h1>SETUP</h1><p>요일 설정 · 백업</p><span class="ver" style="margin-left:auto">v3</span></header>';
+  var h = '<header class="pagetop"><h1>SETUP</h1><p>요일 설정 · 백업</p><span class="ver" style="margin-left:auto">v3.1</span></header>';
 
   CATS.forEach(function(c){
     var list = ts.filter(function(t){ return t.cat === c.id; });
@@ -835,7 +1061,7 @@ function setupHTML(){
   h += '<label class="btn ghost" style="flex:1">JSON 가져오기<input type="file" id="importFile" accept="application/json,.json" hidden></label>';
   h += '</div>';
   h += '<p class="note">데이터는 이 기기에만 저장돼요 (localStorage). 이전 버전(ca_*) 데이터는 지우지 않고 그대로 보존돼요.</p>';
-  h += '<p class="note">COME ALIVE v3 · 2027 THREE FOCUSES</p>';
+  h += '<p class="note">COME ALIVE v3.1 · 2027 THREE FOCUSES · GAME MAP</p>';
   return h;
 }
 
@@ -919,6 +1145,161 @@ function toast(msg){
 }
 
 /* ============================================================
+   DAY CLEAR — celebration on the incomplete → complete transition
+   ============================================================ */
+var CLEAR = { raf: null, active: false };
+
+function reducedMotion(){
+  try{ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  catch(e){ return false; }
+}
+
+function checkCelebrate(wasComplete){
+  if(!S.day || wasComplete) return;
+  if(!isCompleteDay(S.day)) return;
+  openClear(S.day);
+}
+
+function catSummary(n){
+  var ts = tracks();
+  var out = [];
+  CATS.forEach(function(c){
+    var list = ts.filter(function(t){ return t.cat === c.id && isActive(t, n); });
+    if(!list.length) return;
+    var done = list.filter(function(t){ return isDone(t, n); }).length;
+    out.push({name: c.name, ok: done === list.length});
+  });
+  return out;
+}
+
+function chime(){
+  try{
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    var ac = new AC();
+    if(ac.state === 'suspended' && ac.resume){ try{ ac.resume(); }catch(e){} }
+    var t0 = ac.currentTime + 0.03;
+    [523.25, 659.25, 783.99, 1046.5].forEach(function(f, i){
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      var t = t0 + i * 0.085;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.11, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+      o.connect(g); g.connect(ac.destination);
+      o.start(t); o.stop(t + 0.5);
+    });
+    setTimeout(function(){ try{ ac.close(); }catch(e){} }, 1400);
+  }catch(e){}
+}
+
+function launchConfetti(canvas){
+  if(reducedMotion()) return;
+  var ctx = canvas.getContext && canvas.getContext('2d');
+  if(!ctx) return;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W = window.innerWidth, H = window.innerHeight;
+  canvas.width = Math.floor(W * dpr); canvas.height = Math.floor(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var colors = ['#3B82F6', '#60A5FA', '#93C5FD', '#22D3EE', '#F59E0B', '#FDE68A', '#F1F5F9'];
+  var parts = [];
+  function burst(x, y, count, ang, arc, speed){
+    for(var i = 0; i < count; i++){
+      var a = ang + (Math.random() - 0.5) * arc;
+      var v = speed * (0.55 + Math.random() * 0.65);
+      parts.push({
+        x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+        g: 0.26 + Math.random() * 0.1, drag: 0.985 + Math.random() * 0.008,
+        w: 6 + Math.random() * 6, h: 4 + Math.random() * 5,
+        rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 0.3,
+        color: colors[(Math.random() * colors.length) | 0],
+        shape: Math.random() < 0.3 ? 'c' : 'r',
+        born: performance.now(), life: 1900 + Math.random() * 1300
+      });
+    }
+  }
+  burst(W * 0.05, H * 0.72, 40, -Math.PI * 0.30, Math.PI * 0.34, 14);
+  burst(W * 0.95, H * 0.72, 40, -Math.PI * 0.70, Math.PI * 0.34, 14);
+  burst(W * 0.5, H * 0.30, 26, -Math.PI * 0.5, Math.PI * 2, 6);
+  var start = performance.now();
+  function frame(now){
+    if(!CLEAR.active) return;
+    var t = now - start;
+    ctx.clearRect(0, 0, W, H);
+    var alive = 0;
+    for(var i = 0; i < parts.length; i++){
+      var p = parts[i];
+      var age = now - p.born;
+      if(age > p.life) continue;
+      alive++;
+      p.vy += p.g; p.vx *= p.drag; p.vy *= p.drag;
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      var k = age / p.life;
+      ctx.save();
+      ctx.globalAlpha = k < 0.7 ? 1 : Math.max(0, 1 - (k - 0.7) / 0.3);
+      ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      if(p.shape === 'c'){ ctx.beginPath(); ctx.arc(0, 0, p.h * 0.55, 0, Math.PI * 2); ctx.fill(); }
+      else { ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); }
+      ctx.restore();
+    }
+    if(alive > 0 && t < 4200){ CLEAR.raf = requestAnimationFrame(frame); }
+    else { ctx.clearRect(0, 0, W, H); CLEAR.raf = null; }
+  }
+  if(CLEAR.raf){ try{ cancelAnimationFrame(CLEAR.raf); }catch(e){} CLEAR.raf = null; }
+  CLEAR.raf = requestAnimationFrame(frame);
+}
+
+function openClear(n){
+  var root = document.getElementById('clearRoot');
+  if(!root) return;
+  var s = daySummary(n);
+  var streak = streakEndingAt(n);
+  var cats = catSummary(n);
+  var d = dateOfDay(n), wd = WD[wdOf(n)];
+  var catHtml = '';
+  cats.forEach(function(c, i){
+    if(i) catHtml += '<span class="sep"> · </span>';
+    catHtml += '<span class="cname">' + esc(c.name) + '</span><b> ✓</b>';
+  });
+  if(!cats.length) catHtml = '<span class="cname">오늘의 트랙</span><b> ✓</b>';
+  var html = '<div class="clear-back" data-act="clearClose"></div>' +
+    '<canvas id="clearCanvas" aria-hidden="true"></canvas>' +
+    '<div class="clearcard" role="dialog" aria-modal="true" aria-labelledby="clearTitle">' +
+      '<button type="button" class="clear-close" data-act="clearClose" aria-label="닫기">×</button>' +
+      '<div class="clear-medal" aria-hidden="true">✓</div>' +
+      '<p class="clear-kicker">DAY ' + n + ' CLEAR!</p>' +
+      '<h2 id="clearTitle">✓ DAY ' + n + ' 완료</h2>' +
+      '<p class="clear-streak">🔥 <b>' + streak + '</b>일 연속 스트릭</p>' +
+      '<p class="clear-cats">' + catHtml + '</p>' +
+      '<p class="clear-date">' + d.getFullYear() + '년 ' + fmtMD(n) + ' ' + wd + '요일 · ' + s.done + ' / ' + s.total + ' 트랙</p>' +
+      '<div class="clear-btns">' +
+        '<button type="button" class="btn primary" data-act="clearMap" data-day="' + n + '">맵에서 보기</button>' +
+        (n < 365 ? '<button type="button" class="btn ghost" data-act="clearNext" data-day="' + (n + 1) + '">다음 날 보기 · DAY ' + (n + 1) + '</button>' : '') +
+      '</div>' +
+    '</div>';
+  closeClear();
+  root.innerHTML = html;
+  root.classList.add('show');
+  document.body.classList.add('modal-open');
+  CLEAR.active = true;
+  var btn = root.querySelector('[data-act="clearMap"]');
+  if(btn){ try{ btn.focus({preventScroll:true}); }catch(e){ try{ btn.focus(); }catch(e2){} } }
+  chime();
+  var cv = document.getElementById('clearCanvas');
+  if(cv) launchConfetti(cv);
+}
+
+function closeClear(){
+  CLEAR.active = false;
+  if(CLEAR.raf){ try{ cancelAnimationFrame(CLEAR.raf); }catch(e){} CLEAR.raf = null; }
+  var root = document.getElementById('clearRoot');
+  if(root){ root.classList.remove('show'); root.innerHTML = ''; }
+  document.body.classList.remove('modal-open');
+}
+
+
+/* ============================================================
    ACTIONS
    ============================================================ */
 function resetView(){
@@ -962,7 +1343,7 @@ function handleClick(e){
         render({scrollToDay: td});
       } else {
         S.month = 1; S.months[1] = 1;
-        render({scrollToDay: 1});
+        render({scrollToDay: null});
         toast('2027년은 1월 1일부터 시작해요 · Day 1로 이동');
       }
       break;
@@ -979,6 +1360,11 @@ function handleClick(e){
     }
     case 'back': {
       if(S.view === 'track'){ S.view = 'day'; S.editing = null; render({}); }
+      else if(S.view === 'day' && S.day){
+        S.view = 'days'; S.editing = null;
+        S.month = monthOfDay(S.day); S.months[S.month] = 1;
+        render({scrollToDay: S.day});
+      }
       else { S.view = 'days'; S.editing = null; render({}); }
       break;
     }
@@ -991,18 +1377,22 @@ function handleClick(e){
       var m1 = dayMeta(S.day, S.track);
       var t1 = getTrack(S.track);
       if(!t1) break;
+      var was1 = S.day ? isCompleteDay(S.day) : false;
       var cur = isActive(t1, S.day);
       m1.on = !cur;
       saveMeta(S.day, S.track, m1);
       render({keep:true});
       toast(!cur ? '오늘만 활성화했어요' : '오늘은 쉬기로 했어요');
+      checkCelebrate(was1);
       break;
     }
     case 'toggleTime': {
       var m2 = dayMeta(S.day, S.track);
+      var was2 = S.day ? isCompleteDay(S.day) : false;
       m2.timeDone = !m2.timeDone;
       saveMeta(S.day, S.track, m2);
       render({keep:true});
+      checkCelebrate(was2);
       break;
     }
     case 'inc':
@@ -1032,7 +1422,11 @@ function handleClick(e){
       var m5 = dayMeta(S.day, S.track);
       var tk5 = null;
       m5.tasks.forEach(function(x){ if(x.id === d.id) tk5 = x; });
-      if(tk5){ tk5.done = !tk5.done; saveMeta(S.day, S.track, m5); render({keep:true}); }
+      if(tk5){
+        var was5 = S.day ? isCompleteDay(S.day) : false;
+        tk5.done = !tk5.done; saveMeta(S.day, S.track, m5); render({keep:true});
+        checkCelebrate(was5);
+      }
       break;
     }
     case 'editTask': {
@@ -1059,11 +1453,13 @@ function handleClick(e){
     }
     case 'delTask': {
       var m7 = dayMeta(S.day, S.track);
+      var was7 = S.day ? isCompleteDay(S.day) : false;
       m7.tasks = m7.tasks.filter(function(x){ return x.id !== d.id; });
       saveMeta(S.day, S.track, m7);
       if(S.editing === d.id) S.editing = null;
       render({keep:true});
       toast('삭제했어요');
+      checkCelebrate(was7);
       break;
     }
     case 'planTab': {
@@ -1120,6 +1516,24 @@ function handleClick(e){
     }
     case 'export': {
       exportJSON();
+      break;
+    }
+    case 'clearMap': {
+      var dn = +d.day || S.day;
+      closeClear();
+      if(dn){ S.day = dn; S.month = monthOfDay(dn); S.months[S.month] = 1; }
+      S.view = 'days'; S.editing = null; S.confirm = null;
+      render(dn ? {scrollToDay: dn} : {});
+      break;
+    }
+    case 'clearNext': {
+      var nx = +d.day;
+      closeClear();
+      if(nx >= 1 && nx <= 365){ S.day = nx; S.view = 'day'; S.track = null; S.editing = null; S.confirm = null; render({}); }
+      break;
+    }
+    case 'clearClose': {
+      closeClear();
       break;
     }
     case 'updateReload': {
@@ -1350,7 +1764,11 @@ function init(){
   document.addEventListener('submit', handleSubmit);
   document.addEventListener('input', handleInput);
   document.addEventListener('change', handleChange);
-  render({scrollToDay: todayDay() || 1});
+  document.addEventListener('keydown', function(e){
+    if((e.key === 'Escape' || e.key === 'Esc') && CLEAR.active){ e.preventDefault(); closeClear(); }
+  });
+  var td0 = todayDay();
+  render(td0 != null ? {scrollToDay: td0} : {});
   setupSW();
 }
 
