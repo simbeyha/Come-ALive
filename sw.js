@@ -1,5 +1,5 @@
-/* COME ALIVE v3.1 — offline cache (network-first so updates show up, cache as fallback offline) */
-const CACHE = 'come-alive-v5';
+/* COME ALIVE v3.2 — offline cache (network-first so updates show up, cache as fallback offline) */
+const CACHE = 'come-alive-v6';
 const ASSETS = ['./index.html', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS).catch(() => {})));

@@ -48,8 +48,8 @@ body.detail #nav{display:none}
 
 /* ---------- bottom nav ---------- */
 #nav{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background-color:rgba(11,14,20,0);background-image:linear-gradient(180deg,rgba(11,14,20,0),rgba(11,14,20,.94) 32%);}
-.navin{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:6px;}
-.navbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;border-radius:14px;color:var(--muted);font-size:10.5px;font-weight:800;letter-spacing:.09em;}
+.navin{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:6px;}
+.navbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;border-radius:14px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.06em;min-width:0;}
 .navbtn svg{width:22px;height:22px}
 .navbtn.on{background:var(--blue-btn);color:#fff}
 .navbtn:active{transform:scale(.97)}
@@ -336,10 +336,130 @@ body.modal-open{overflow:hidden}
 @keyframes clearPop{from{opacity:0;transform:translate(-50%,-46%) scale(.86)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @keyframes medalPop{0%{transform:scale(.4) rotate(-18deg);opacity:0}60%{transform:scale(1.12) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(0)}}
 
+/* ---------- TIMER (V3.2) ---------- */
+.timerwrap{display:flex;flex-direction:column;gap:10px}
+.tcard{background-color:#131A29;background-image:linear-gradient(180deg,#151D2D,#111723);border:1px solid #2A3A57;border-radius:18px;padding:12px 14px 13px}
+.tcard-top{display:flex;align-items:center;gap:8px;min-width:0}
+.catpill{flex:0 0 auto;font-size:12px;font-weight:800;letter-spacing:.03em;border-radius:999px;padding:4px 10px;border:1px solid transparent;white-space:nowrap}
+.catpill.study{color:#BFDBFE;background:rgba(59,130,246,.18);border-color:rgba(96,165,250,.5)}
+.catpill.business{color:#FDE68A;background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.5)}
+.catpill.online{color:#A5F3FC;background:rgba(34,211,238,.12);border-color:rgba(34,211,238,.45)}
+.trackttl{font-size:19px;font-weight:800;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tdateline{font-size:12.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:5px}
+.tfocuslab{display:block;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em;margin-top:10px}
+.tfocus{display:block;font-size:17px;font-weight:800;color:var(--ink);margin-top:1px;word-break:keep-all;overflow-wrap:anywhere;min-height:25px;line-height:1.35}
+.tfocus.empty{color:var(--ink2);font-weight:700;font-size:15px}
+.tcard .tip{margin:8px 0 0}
+.fchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fchip{min-height:44px;min-width:44px;padding:7px 12px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);color:var(--ink2);font-size:13.5px;font-weight:700;line-height:1.3;text-align:left;word-break:keep-all;overflow-wrap:anywhere;max-width:100%}
+.fchip.on{border-color:var(--blue);background-color:#16213a;color:var(--ink);box-shadow:0 0 0 1px rgba(59,130,246,.35) inset}
+.fchip .tick{color:var(--sky2);margin-right:5px}
+.finput{width:100%;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;color:var(--ink);font-size:15px;margin-top:8px}
+.trkrow{display:flex;gap:6px;overflow-x:auto;min-width:0;padding:2px 0 3px;margin-top:10px;scrollbar-width:none}
+.trkrow::-webkit-scrollbar{display:none}
+.trkpill{flex:0 0 auto;min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink2);font-size:13.5px;font-weight:700;white-space:nowrap}
+.trkpill.rest{border-style:dashed;color:var(--muted)}
+.trkpill.on{background:var(--blue-btn);border-color:var(--blue-btn);border-style:solid;color:#fff}
+.trkpill.all{background:var(--surface2);color:var(--ink2)}
+.trkpill.all.on{border-color:var(--sky);color:var(--sky2)}
+.tmcard{background-color:#111722;background-image:linear-gradient(180deg,#141B2A,#0F1521);border:1px solid #2A3A57;border-radius:22px;padding:16px 14px 16px;display:flex;flex-direction:column;align-items:center}
+.tmcard.done{border-color:#8A6414;box-shadow:0 0 30px rgba(245,158,11,.14)}
+.tconf{padding:12px 14px 14px}
+.tconf .tseg{margin:0 0 10px}
+.tconf .tadj{margin-bottom:0}
+.ringwrap{position:relative;width:min(240px,68vw);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.ringwrap::before{content:'';position:absolute;inset:5%;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.20) 0%,rgba(59,130,246,.07) 46%,rgba(59,130,246,0) 70%);pointer-events:none}
+.ringwrap::after{content:'';position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.13) 0%,rgba(59,130,246,0) 66%);pointer-events:none}
+.tmcard.done .ringwrap::before{background:radial-gradient(circle,rgba(245,158,11,.26) 0%,rgba(245,158,11,.08) 46%,rgba(245,158,11,0) 70%)}
+.tmcard.done .ringwrap::after{background:radial-gradient(circle,rgba(245,158,11,.16) 0%,rgba(245,158,11,0) 66%)}
+.tring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tring-track{fill:none;stroke:#1F2A3D;stroke-width:9}
+.tring-fg{fill:none;stroke:#3B82F6;stroke-width:9;stroke-linecap:round;transform:rotate(-90deg);transform-origin:120px 120px;filter:drop-shadow(0 0 8px rgba(59,130,246,.85));transition:stroke-dashoffset .25s linear}
+.tmcard.done .tring-fg{stroke:#F59E0B;filter:drop-shadow(0 0 10px rgba(245,158,11,.9))}
+.tmcard.paused .tring-fg{stroke:#60A5FA}
+.tcenter{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;max-width:78%}
+.ttime{font-size:clamp(38px,12vw,48px);font-weight:800;letter-spacing:-.01em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tstatus{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:5px 12px;border:1px solid transparent;background:var(--surface2);color:var(--ink2);white-space:nowrap}
+.tstatus.run{color:#BFDBFE;background:rgba(59,130,246,.18);border-color:rgba(96,165,250,.5)}
+.tstatus.pause{color:#FDE68A;background:rgba(245,158,11,.13);border-color:rgba(245,158,11,.5)}
+.tstatus.done{color:#151004;background:#F59E0B;border-color:#FCD34D}
+.tstatus .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.tstatus.run .dot{animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.tdone{width:100%;max-width:320px;margin-top:12px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.55);border-radius:16px;padding:12px;text-align:center;box-shadow:0 0 24px rgba(245,158,11,.16)}
+.tdone b{display:block;font-size:15.5px;font-weight:800;color:#FDE68A;margin-bottom:8px}
+.tdone .btnrow{justify-content:center}
+.tdone .btn{min-height:44px;font-size:13.5px;padding:0 14px}
+.tseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px;width:100%;max-width:300px;margin:14px 0 10px}
+.tsegbtn{min-height:44px;border-radius:11px;font-size:14px;font-weight:800;color:var(--ink2);text-align:center}
+.tsegbtn.on{background:var(--blue-btn);color:#fff}
+.tpresets{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;width:100%;margin-bottom:8px}
+.pchip{min-height:44px;min-width:44px;padding:0 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink2);font-size:13.5px;font-weight:700;white-space:nowrap}
+.pchip.on{background:var(--blue-btn);border-color:var(--blue-btn);color:#fff}
+.tadj{display:grid;grid-template-columns:56px 1fr 56px;gap:8px;align-items:center;width:100%;max-width:300px;margin-bottom:14px}
+.adjbtn{height:48px;border-radius:14px;background:var(--surface);border:1px solid var(--line);color:var(--sky2);font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.adjbtn:active{transform:scale(.96)}
+.tcbox{display:flex;align-items:center;justify-content:center;gap:5px;height:48px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 8px;min-width:0}
+.tcbox input{width:64px;min-width:0;height:44px;background:transparent;border:0;color:var(--ink);font-size:17px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums;padding:0;-moz-appearance:textfield;appearance:textfield}
+.tcbox input::-webkit-inner-spin-button,.tcbox input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.tcbox span{font-size:13px;color:var(--muted);font-weight:700}
+.tgo{width:100%;max-width:300px;min-height:58px;border-radius:18px;background-color:var(--blue-btn);background-image:linear-gradient(180deg,#2563EB,#1D4ED8);color:#fff;font-size:18px;font-weight:800;letter-spacing:.01em;box-shadow:0 4px 0 #1D4ED8,0 0 24px rgba(59,130,246,.35);display:flex;align-items:center;justify-content:center;gap:8px}
+.tgo:active{transform:translateY(2px);box-shadow:0 2px 0 #1D4ED8,0 0 24px rgba(59,130,246,.35)}
+.tgo.pause{background-color:#1B2230;background-image:linear-gradient(180deg,#243149,#1A2438);border:1px solid #3B5590;color:#E0ECFF;box-shadow:0 4px 0 #0C1220,0 0 20px rgba(59,130,246,.22)}
+.tgo.done{background-color:#F59E0B;background-image:linear-gradient(180deg,#FBBF24,#F59E0B);color:#151004;box-shadow:0 4px 0 #B45309,0 0 24px rgba(245,158,11,.4)}
+.tsub{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:300px;margin-top:10px}
+.tsub.two{grid-template-columns:repeat(2,1fr)}
+.sbtn{min-height:48px;border-radius:14px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px;white-space:nowrap;text-align:center}
+.sbtn:active{transform:scale(.97)}
+.sbtn.accent{color:var(--sky2)}
+.sbtn.armed{border-color:var(--danger);color:var(--danger);background-color:#3a1418}
+.ttools{display:flex;gap:8px;width:100%;max-width:300px;margin-top:10px}
+.toolbtn{flex:1;min-height:44px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--ink2);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;white-space:nowrap}
+.toolbtn[aria-pressed="true"]{border-color:var(--sky);color:var(--sky2);background-color:#14203a}
+.toolbtn:active{transform:scale(.97)}
+
+/* ---------- TIMER — standalone zen / fullscreen focus mode ---------- */
+body.zen #nav{display:none}
+body.zen #main{max-width:820px;padding:0 18px calc(20px + env(safe-area-inset-bottom))}
+.zen{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 0 8px;text-align:center}
+.zen-top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.zen-back{min-height:44px;padding:0 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.zen-back:active{transform:scale(.97)}
+.zenawake{flex:0 0 auto;padding:0 12px}
+.zen-act{font-size:clamp(17px,4.6vw,22px);font-weight:800;color:var(--ink);line-height:1.4;word-break:keep-all;overflow-wrap:anywhere;max-width:100%;padding:0 4px}
+.zen-act .zcat{white-space:nowrap}
+.zen-act .zcat.study{color:#93C5FD}
+.zen-act .zcat.business{color:#FCD34D}
+.zen-act .zcat.online{color:#67E8F9}
+.zen .ringwrap{width:min(400px,76vw,50vh)}
+.zen .ttime{font-size:clamp(46px,14vw,76px)}
+.zen .tcenter{max-width:78%}
+.zen .tdone{max-width:420px}
+.zen-clock{font-size:14.5px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums;display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap}
+.zen-clock b{font-size:26px;font-weight:800;color:var(--ink);letter-spacing:.01em}
+.zen-btns{display:flex;gap:10px;justify-content:center;width:100%;max-width:420px}
+.zen-btn{flex:1;min-height:54px;border-radius:16px;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.zen-btn.pri{background-color:var(--blue-btn);background-image:linear-gradient(180deg,#2563EB,#1D4ED8);color:#fff;box-shadow:0 0 22px rgba(59,130,246,.35)}
+.zen-btn.pri.pause{background-color:#1B2230;background-image:linear-gradient(180deg,#243149,#1A2438);border:1px solid #3B5590;color:#E0ECFF;box-shadow:none}
+.zen-btn.pri.done{background-color:#F59E0B;background-image:linear-gradient(180deg,#FBBF24,#F59E0B);color:#151004;box-shadow:0 0 22px rgba(245,158,11,.4)}
+.zen-btn.sec{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.zen-btn[disabled]{opacity:.45}
+.zen-btn:active{transform:scale(.98)}
+
+/* ---------- track detail → timer launch (V3.2) ---------- */
+.tstartbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border-radius:14px;background-color:#16213a;background-image:linear-gradient(180deg,#182747,#131C31);border:1px solid #2F4E86;color:#DBEAFE;font-size:14.5px;font-weight:800;margin-bottom:10px;box-shadow:0 0 18px rgba(59,130,246,.14)}
+.tstartbtn:active{transform:scale(.99)}
+.tstartbtn .tri{color:var(--sky);font-size:13px}
+
 @media (max-width:340px){
   #main{padding-left:12px;padding-right:12px}
   .grow .area,.ghead .area{flex:0 0 72px}
   .mrow{grid-template-columns:64px 1fr}
+  .sbtn{font-size:12.5px}
+  .tmcard{padding-left:10px;padding-right:10px}
+  .tadj{grid-template-columns:52px 1fr 52px;gap:6px}
+  .ttools{gap:6px}
+  .toolbtn{font-size:12.5px;gap:4px;padding:0 2px}
 }
 @media (prefers-reduced-motion: reduce){
   *{transition:none !important;animation:none !important}
@@ -637,7 +757,9 @@ var S = {
   months: {},
   planTab: 'goals',
   editing: null,
-  confirm: null
+  confirm: null,
+  tArm: false,
+  tShowAll: false
 };
 
 /* ============================================================
@@ -666,7 +788,7 @@ function daysHTML(){
   var ys = yearStats();
   var streak = currentStreak(ys.flags);
   var activeDay = td != null ? td : firstIncomplete(ys.flags);
-  var h = '<header class="topbar"><div class="brand"><img src="icon.svg" alt=""><span>COME ALIVE</span></div><span class="ver">v3.1</span></header>';
+  var h = '<header class="topbar"><div class="brand"><img src="icon.svg" alt=""><span>COME ALIVE</span></div><span class="ver">v3.2</span></header>';
   h += hudHTML(ys, streak);
   h += '<nav class="monthbar" aria-label="월 선택">';
   h += '<button type="button" class="mpill" data-act="jumpToday">오늘</button>';
@@ -863,6 +985,7 @@ function trackHTML(){
 
   h += '<div class="strip ' + (act ? 'on' : 'off') + '"><span class="dot"></span><span>' + (act ? '오늘 활성' : '오늘은 휴식 · 비활성') + '</span>';
   h += '<button type="button" class="minibtn" data-act="toggleToday">' + (act ? '오늘만 쉬기' : '오늘만 켜기') + '</button></div>';
+  h += '<button type="button" class="tstartbtn" data-act="startTimerFromTrack"><span class="tri" aria-hidden="true">▶</span> 이 항목으로 타이머 시작</button>';
 
   if(t.mode === 'study'){
     h += '<label class="field"><span>학습 메모</span><textarea data-bind="memo" rows="2" placeholder="오늘 공부한 범위를 한 줄로">' + esc(m.memo) + '</textarea></label>';
@@ -924,6 +1047,33 @@ function weekHTML(){
   h += '</select>';
   h += '<button type="button" class="wbtn" data-act="weekNext" aria-label="다음 주"' + (S.week >= 53 ? ' disabled' : '') + '>›</button>';
   h += '</div>';
+
+  /* 0. FOCUS TIME (V3.2 — timer sessions from ca3:focus) */
+  var fSess = focusWeekSessions(wk);
+  var fSec = 0;
+  var fBy = {};
+  var fOrder = [];
+  fSess.forEach(function(s){
+    var sec = Number(s.sec) || 0;
+    fSec += sec;
+    var key = s.trackId || 'none';
+    if(!fBy[key]){ fBy[key] = {name: s.trackName || '기타', sec: 0, count: 0}; fOrder.push(key); }
+    fBy[key].sec += sec; fBy[key].count++;
+  });
+  fOrder.sort(function(a, b){ return fBy[b].sec - fBy[a].sec; });
+  var fMax = fOrder.length ? fBy[fOrder[0]].sec : 0;
+  h += '<section class="wcard" id="wFocus"><h2>이번 주 총 집중 시간</h2>';
+  h += '<div class="bigsum"><b id="weekFocusTotal">' + fmtDur(fSec) + '</b><span>타이머 집중 합계' + (fSess.length ? ' · ' + fSess.length + '세션' : '') + '</span></div>';
+  if(fOrder.length){
+    fOrder.forEach(function(k){
+      var o = fBy[k];
+      h += '<div class="wrow"><div class="wrow-h"><b>' + esc(o.name) + '</b><span>' + fmtDur(o.sec) + ' · ' + o.count + '회</span></div>';
+      h += '<div class="bar"><i style="width:' + (fMax ? Math.round(o.sec / fMax * 100) : 0) + '%"></i></div></div>';
+    });
+  } else {
+    h += '<p class="emptyline">아직 기록된 집중 세션이 없어요. TIMER 탭에서 집중을 기록해 보세요.</p>';
+  }
+  h += '</section>';
 
   /* 1. STUDY */
   var studyTs = ts.filter(function(t){ return t.mode === 'study'; });
@@ -1025,7 +1175,7 @@ function planHTML(){
    ============================================================ */
 function setupHTML(){
   var ts = tracks();
-  var h = '<header class="pagetop"><h1>SETUP</h1><p>요일 설정 · 백업</p><span class="ver" style="margin-left:auto">v3.1</span></header>';
+  var h = '<header class="pagetop"><h1>SETUP</h1><p>요일 설정 · 백업</p><span class="ver" style="margin-left:auto">v3.2</span></header>';
 
   CATS.forEach(function(c){
     var list = ts.filter(function(t){ return t.cat === c.id; });
@@ -1061,7 +1211,7 @@ function setupHTML(){
   h += '<label class="btn ghost" style="flex:1">JSON 가져오기<input type="file" id="importFile" accept="application/json,.json" hidden></label>';
   h += '</div>';
   h += '<p class="note">데이터는 이 기기에만 저장돼요 (localStorage). 이전 버전(ca_*) 데이터는 지우지 않고 그대로 보존돼요.</p>';
-  h += '<p class="note">COME ALIVE v3.1 · 2027 THREE FOCUSES · GAME MAP</p>';
+  h += '<p class="note">COME ALIVE v3.2 · 2027 THREE FOCUSES · GAME MAP + FOCUS TIMER</p>';
   return h;
 }
 
@@ -1070,12 +1220,13 @@ function setupHTML(){
    ============================================================ */
 var ICONS = {
   days: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg>',
+  timer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.6M9.5 2.5h5M12 2.5V6"/></svg>',
   week: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
   plan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>',
   setup: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>'
 };
 function navHTML(){
-  var tabs = [['days','DAYS','하루'],['week','WEEK','주간'],['plan','PLAN','계획'],['setup','SETUP','설정']];
+  var tabs = [['days','DAYS','하루'],['timer','TIMER','타이머'],['week','WEEK','주간'],['plan','PLAN','계획'],['setup','SETUP','설정']];
   var cur = (S.view === 'day' || S.view === 'track') ? 'days' : S.view;
   var h = '<div class="navin">';
   tabs.forEach(function(tb){
@@ -1093,6 +1244,7 @@ function viewHTML(){
     case 'days': return daysHTML();
     case 'day': return dayHTML();
     case 'track': return trackHTML();
+    case 'timer': return timerHTML();
     case 'week': return weekHTML();
     case 'plan': return planHTML();
     case 'setup': return setupHTML();
@@ -1106,6 +1258,7 @@ function render(opts){
   document.getElementById('main').innerHTML = viewHTML();
   document.getElementById('nav').innerHTML = navHTML();
   document.body.classList.toggle('detail', S.view === 'day' || S.view === 'track');
+  document.body.classList.toggle('zen', S.view === 'timer' && !!(T && T.zen));
   if(opts.scrollToDay != null){
     requestAnimationFrame(function(){
       var el = document.getElementById('d' + opts.scrollToDay);
@@ -1300,11 +1453,451 @@ function closeClear(){
 
 
 /* ============================================================
+   TIMER — V3.2 standalone focus timer (ca3:timer + ca3:focus)
+   ============================================================ */
+var TKEY = 'timer', FKEY = 'focus';
+var PRESETS = [25, 50, 120, 180];
+var TR_R = 104, TR_C = 2 * Math.PI * TR_R;
+var T = null;
+var timerInt = null;
+var wakeSentinel = null;
+
+function timerDefaults(){
+  return {v:1, mode:'timer', status:'idle', day:null, trackId:null, taskId:null, label:'',
+          presetMin:25, endsAt:null, startedAt:null, accumMs:0, pausedRemaining:null,
+          completedAt:null, doneSec:0, doneMin:0, recordedId:null, zen:false, keepAwake:false};
+}
+function timerDayNow(){ var td = todayDay(); return td != null ? td : 1; }
+function timerNorm(raw){
+  var t = timerDefaults();
+  if(!raw || typeof raw !== 'object') return t;
+  t.mode = raw.mode === 'stopwatch' ? 'stopwatch' : 'timer';
+  t.status = (raw.status === 'running' || raw.status === 'paused' || raw.status === 'done') ? raw.status : 'idle';
+  t.day = (typeof raw.day === 'number' && raw.day >= 1 && raw.day <= 365) ? Math.round(raw.day) : null;
+  t.trackId = (typeof raw.trackId === 'string' && raw.trackId) ? raw.trackId : null;
+  t.taskId = (typeof raw.taskId === 'string' && raw.taskId) ? raw.taskId : null;
+  t.label = typeof raw.label === 'string' ? raw.label.slice(0, 80) : '';
+  var pm = Number(raw.presetMin);
+  t.presetMin = (isFinite(pm) && pm >= 1 && pm <= 600) ? Math.round(pm) : 25;
+  t.endsAt = (typeof raw.endsAt === 'number' && raw.endsAt > 0) ? raw.endsAt : null;
+  t.startedAt = (typeof raw.startedAt === 'number' && raw.startedAt > 0) ? raw.startedAt : null;
+  t.accumMs = (typeof raw.accumMs === 'number' && raw.accumMs >= 0) ? raw.accumMs : 0;
+  t.pausedRemaining = (typeof raw.pausedRemaining === 'number' && raw.pausedRemaining >= 0) ? raw.pausedRemaining : null;
+  t.completedAt = (typeof raw.completedAt === 'number' && raw.completedAt > 0) ? raw.completedAt : null;
+  t.doneSec = (typeof raw.doneSec === 'number' && raw.doneSec >= 0) ? raw.doneSec : 0;
+  t.doneMin = (typeof raw.doneMin === 'number' && raw.doneMin >= 0) ? raw.doneMin : 0;
+  t.recordedId = (typeof raw.recordedId === 'string' && raw.recordedId) ? raw.recordedId : null;
+  t.zen = !!raw.zen; t.keepAwake = !!raw.keepAwake;
+  if(t.status === 'running'){
+    if(t.mode === 'timer' && !(t.endsAt > 0)) t.status = 'idle';
+    if(t.mode === 'stopwatch' && !(t.startedAt > 0)) t.status = 'idle';
+  }
+  if(t.status === 'paused'){
+    if(t.mode === 'timer' && t.pausedRemaining == null) t.status = 'idle';
+    if(t.mode === 'stopwatch' && !(t.accumMs > 0)) t.status = 'idle';
+  }
+  if(t.status === 'done' && t.mode === 'stopwatch') t.status = 'idle';
+  if(t.status === 'idle'){ t.endsAt = null; t.startedAt = null; t.pausedRemaining = null; t.accumMs = 0; t.completedAt = null; t.doneSec = 0; t.doneMin = 0; t.recordedId = null; }
+  if(t.status === 'done'){
+    t.endsAt = null; t.startedAt = null; t.pausedRemaining = 0; t.accumMs = 0;
+    if(!(t.doneSec > 0)) t.doneSec = t.presetMin * 60;
+    if(!(t.doneMin > 0)) t.doneMin = Math.round(t.doneSec / 60);
+  }
+  return t;
+}
+function timerSave(){ if(!T) return; try{ localStorage.setItem(P + TKEY, JSON.stringify(T)); }catch(e){} }
+function timerResetState(){
+  if(!T) return;
+  T.status = 'idle'; T.endsAt = null; T.startedAt = null; T.pausedRemaining = null; T.accumMs = 0;
+  T.completedAt = null; T.doneSec = 0; T.doneMin = 0; T.recordedId = null;
+  S.tArm = false;
+}
+function timerEnsure(){
+  if(!T) return;
+  if(T.day == null) T.day = timerDayNow();
+  var ts = tracks();
+  var found = null;
+  for(var i = 0; i < ts.length; i++) if(ts[i].id === T.trackId) found = ts[i];
+  if(!found){
+    var act = ts.filter(function(t){ return isActive(t, T.day); });
+    var pick = act[0] || ts[0] || null;
+    T.trackId = pick ? pick.id : null;
+    T.taskId = null;
+  }
+  if(T.taskId && T.trackId){
+    var m = dayMeta(T.day, T.trackId);
+    var tk = null;
+    for(var j = 0; j < m.tasks.length; j++) if(m.tasks[j].id === T.taskId) tk = m.tasks[j];
+    if(!tk || tk.done) T.taskId = null;
+  }
+}
+function timerElapsedMs(t, now){
+  if(t.mode === 'timer'){
+    var total = t.presetMin * 60000;
+    if(t.status === 'idle') return 0;
+    if(t.status === 'done') return t.doneSec > 0 ? t.doneSec * 1000 : total;
+    if(t.status === 'running') return Math.max(0, Math.min(total, total - (t.endsAt - now)));
+    if(t.status === 'paused') return Math.max(0, Math.min(total, total - t.pausedRemaining));
+    return 0;
+  }
+  if(t.status === 'running' && t.startedAt) return t.accumMs + Math.max(0, now - t.startedAt);
+  return t.accumMs;
+}
+function timerRemainMs(t, now){
+  if(t.mode !== 'timer') return null;
+  var total = t.presetMin * 60000;
+  if(t.status === 'idle') return total;
+  if(t.status === 'done') return 0;
+  if(t.status === 'running') return Math.max(0, t.endsAt - now);
+  if(t.status === 'paused') return Math.max(0, t.pausedRemaining);
+  return total;
+}
+function two(n){ return (n < 10 ? '0' : '') + n; }
+function fmtClockMs(ms, ceilMode){
+  var s = Math.max(0, ceilMode ? Math.ceil(ms / 1000) : Math.floor(ms / 1000));
+  var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+  if(h > 0) return two(h) + ':' + two(m) + ':' + two(ss);
+  return two(m) + ':' + two(ss);
+}
+function fmtDur(sec){
+  var min = Math.round((Number(sec) || 0) / 60);
+  var h = Math.floor(min / 60), m = min % 60;
+  if(h > 0) return h + '시간 ' + m + '분';
+  return m + '분';
+}
+function focusList(){
+  var a = jget(FKEY, []);
+  if(!Array.isArray(a)) return [];
+  return a.filter(function(s){ return s && typeof s === 'object'; });
+}
+function focusWeekSessions(wk){
+  var map = {};
+  weekDays(wk).forEach(function(n){ map[n] = 1; });
+  return focusList().filter(function(s){ return map[s.day]; });
+}
+function addFocusSession(o){
+  var list = focusList();
+  var sec = Math.max(1, Math.round(o.sec));
+  var s = { id: uid(), day: o.day, trackId: o.trackId || null, trackName: o.trackName || '', cat: o.cat || '',
+            label: (o.label || '').slice(0, 80), sec: sec, min: Math.max(1, Math.round(sec / 60)),
+            mode: o.mode || 'timer', startedAt: o.startedAt || (Date.now() - sec * 1000), endedAt: o.endedAt || Date.now(), auto: !!o.auto };
+  list.push(s);
+  jset(FKEY, list);
+  return s;
+}
+function timerTrack(){
+  var ts = tracks();
+  for(var i = 0; i < ts.length; i++) if(ts[i].id === T.trackId) return ts[i];
+  return null;
+}
+function catOf(t){ return (t && CATMAP[t.cat]) || {id:'study', num:'01', name:'공부'}; }
+function timerTaskText(){
+  if(!T.trackId) return '';
+  var m = dayMeta(T.day, T.trackId);
+  if(T.taskId){
+    for(var i = 0; i < m.tasks.length; i++) if(m.tasks[i].id === T.taskId && !m.tasks[i].done) return m.tasks[i].text;
+  }
+  return '';
+}
+function timerFocusText(){
+  var tt = timerTaskText();
+  if(tt) return tt;
+  return (T.label || '').trim();
+}
+
+/* ---- wake lock (화면 켜두기) ---- */
+function wakeSupported(){ try{ return !!(navigator.wakeLock && navigator.wakeLock.request); }catch(e){ return false; } }
+function wakeAcquire(){
+  if(!T || !T.keepAwake || T.status !== 'running' || !wakeSupported() || wakeSentinel) return;
+  try{
+    navigator.wakeLock.request('screen').then(function(s){
+      wakeSentinel = s;
+      try{ s.addEventListener('release', function(){ if(wakeSentinel === s) wakeSentinel = null; }); }catch(e){}
+      if(!(T && T.keepAwake && T.status === 'running')){ try{ s.release(); }catch(e){} }
+    }).catch(function(){});
+  }catch(e){}
+}
+function wakeRelease(){
+  if(wakeSentinel){ var s = wakeSentinel; wakeSentinel = null; try{ s.release(); }catch(e){} }
+}
+
+/* ---- completion chime (Web Audio, guarded) ---- */
+function timerChime(){
+  try{
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    var ac = new AC();
+    if(ac.state === 'suspended' && ac.resume){ try{ ac.resume(); }catch(e){} }
+    var t0 = ac.currentTime + 0.03;
+    [659.25, 830.61, 987.77, 1318.51].forEach(function(f, i){
+      var t = t0 + i * 0.11;
+      [1, 2].forEach(function(mult, k){
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'sine'; o.frequency.value = f * mult;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(k ? 0.035 : 0.1, t + 0.025);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
+        o.connect(g); g.connect(ac.destination);
+        o.start(t); o.stop(t + 0.66);
+      });
+    });
+    setTimeout(function(){ try{ ac.close(); }catch(e){} }, 1900);
+  }catch(e){}
+}
+
+/* ---- timer helpers ---- */
+function timerStatusInfo(t){
+  if(t.status === 'running') return {cls:'run', txt:'집중 중'};
+  if(t.status === 'paused') return {cls:'pause', txt:'일시정지'};
+  if(t.status === 'done') return {cls:'done', txt:'완료'};
+  return {cls:'idle', txt:'준비'};
+}
+function timerRingP(t, now){
+  if(t.mode === 'timer'){
+    if(t.status === 'done') return 1;
+    if(t.status === 'idle') return 0;
+    var total = t.presetMin * 60000;
+    return total ? Math.max(0, Math.min(1, timerElapsedMs(t, now) / total)) : 0;
+  }
+  return (timerElapsedMs(t, now) % 3600000) / 3600000;
+}
+function timerRingOffset(now){ return (TR_C * (1 - timerRingP(T, now))).toFixed(2); }
+function timerDigits(t, now){
+  if(t.mode === 'timer') return fmtClockMs(timerRemainMs(t, now), true);
+  return fmtClockMs(timerElapsedMs(t, now), false);
+}
+function timerDateLine(){
+  var d = dateOfDay(T.day);
+  return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()) + ' ' + WD[wdOf(T.day)] + ' · DAY ' + T.day;
+}
+function ringSVG(){
+  return '<svg class="tring" viewBox="0 0 240 240" aria-hidden="true" focusable="false">' +
+    '<circle class="tring-track" cx="120" cy="120" r="' + TR_R + '"/>' +
+    '<circle class="tring-fg" id="tRing" cx="120" cy="120" r="' + TR_R + '" stroke-dasharray="' + TR_C.toFixed(2) + '" stroke-dashoffset="' + timerRingOffset(Date.now()) + '"/>' +
+  '</svg>';
+}
+function ringWrapHTML(){
+  var now = Date.now(), st = timerStatusInfo(T);
+  return '<div class="ringwrap">' + ringSVG() +
+    '<div class="tcenter"><span class="ttime" id="tTime">' + timerDigits(T, now) + '</span>' +
+    '<span class="tstatus ' + st.cls + '" id="tStatus" role="status"><span class="dot" aria-hidden="true"></span>' + st.txt + '</span></div></div>';
+}
+function goInfo(){
+  if(T.status === 'running') return {act:'tPause', cls:'pause', txt:'일시정지'};
+  if(T.status === 'paused') return {act:'tStart', cls:'', txt:'계속하기'};
+  if(T.status === 'done') return {act:'tRestart', cls:'done', txt:'다시 시작'};
+  return {act:'tStart', cls:'', txt:'시작'};
+}
+function timerDoneHTML(){
+  if(T.status !== 'done') return '';
+  var linked = null;
+  if(T.taskId && T.trackId){
+    var m = dayMeta(T.day, T.trackId);
+    for(var i = 0; i < m.tasks.length; i++) if(m.tasks[i].id === T.taskId && !m.tasks[i].done) linked = m.tasks[i];
+  }
+  var h = '<div class="tdone" role="status">';
+  h += '<b>집중 완료! +' + (T.doneMin || Math.round(T.doneSec / 60)) + '분 기록</b>';
+  if(linked) h += '<div class="btnrow"><button type="button" class="btn ghost" data-act="tDoneTask">할 일 완료 ✓</button></div>';
+  h += '</div>';
+  return h;
+}
+
+/* ---- TIMER view HTML ---- */
+function timerHeadHTML(){
+  var tr = timerTrack(), c = catOf(tr);
+  var focus = timerFocusText();
+  var now = new Date();
+  var h = '<section class="tcard" aria-label="지금 하는 시간">';
+  h += '<div class="tcard-top"><span class="catpill ' + c.id + '">' + c.num + ' ' + esc(c.name) + '</span><b class="trackttl">' + esc(tr ? tr.name : '트랙 없음') + '</b></div>';
+  h += '<div class="tdateline">' + timerDateLine() + ' · <span id="tClock">' + two(now.getHours()) + ':' + two(now.getMinutes()) + '</span></div>';
+  h += '<span class="tfocuslab">지금 하는 시간</span>';
+  h += '<b class="tfocus' + (focus ? '' : ' empty') + '" id="tFocusText">' + esc(focus || '할 일을 고르거나 한 줄로 적어 보세요') + '</b>';
+  if(tr){
+    var m = dayMeta(T.day, T.trackId);
+    var open = m.tasks.filter(function(x){ return !x.done; });
+    if(open.length){
+      h += '<div class="fchips" role="group" aria-label="오늘의 할 일 선택">';
+      open.forEach(function(tk){
+        var on = tk.id === T.taskId;
+        h += '<button type="button" class="fchip' + (on ? ' on' : '') + '" data-act="tTask" data-id="' + esc(tk.id) + '" aria-pressed="' + on + '">' + (on ? '<span class="tick" aria-hidden="true">✓</span>' : '') + esc(tk.text) + '</button>';
+      });
+      h += '</div>';
+    } else {
+      h += '<p class="tip">남은 할 일이 없어요 · 한 줄로 적어 보세요</p>';
+    }
+    h += '<input type="text" class="finput" id="focusInput" data-bind="focusLabel" maxlength="60" autocomplete="off" placeholder="직접 입력 — 예: 단어 10개 외우기" value="' + esc(T.label || '') + '" aria-label="지금 하는 일 직접 입력">';
+    /* quick active-track switcher */
+    var ts = tracks();
+    var active = ts.filter(function(t){ return isActive(t, T.day); });
+    var show = S.tShowAll ? ts : active;
+    h += '<div class="trkrow" role="group" aria-label="트랙 선택">';
+    if(!show.length) h += '<span class="tip">트랙이 없어요</span>';
+    show.forEach(function(t){
+      var onT = t.id === T.trackId, rest = !isActive(t, T.day);
+      h += '<button type="button" class="trkpill' + (onT ? ' on' : '') + (rest ? ' rest' : '') + '" data-act="tTrack" data-track="' + esc(t.id) + '" aria-pressed="' + onT + '"' + (rest ? ' aria-label="' + esc(t.name) + ' · 오늘 휴식"' : '') + '>' + esc(t.name) + '</button>';
+    });
+    h += '<button type="button" class="trkpill all' + (S.tShowAll ? ' on' : '') + '" data-act="tShowAll" aria-pressed="' + !!S.tShowAll + '" aria-label="전체 트랙 보기">전체</button>';
+    h += '</div>';
+  }
+  h += '</section>';
+  return h;
+}
+
+function timerHTML(){
+  if(!T) return daysHTML();
+  if(T.zen) return zenHTML();
+  var h = '<header class="topbar"><div class="brand"><img src="icon.svg" alt=""><span>COME ALIVE</span></div><span class="ver">v3.2</span></header>';
+  h += '<div class="timerwrap">';
+  h += timerHeadHTML();
+  h += '<div class="tmcard ' + T.status + '">';
+  h += ringWrapHTML();
+  h += timerDoneHTML();
+  var gi = goInfo();
+  h += '<button type="button" class="tgo ' + gi.cls + '" data-act="' + gi.act + '">' + gi.txt + '</button>';
+  h += '<div class="tsub' + (T.mode === 'stopwatch' ? ' two' : '') + '">';
+  h += '<button type="button" class="sbtn' + (S.tArm ? ' armed' : '') + '" data-act="tReset">' + (S.tArm ? '정말 초기화' : '초기화') + '</button>';
+  if(T.mode === 'timer') h += '<button type="button" class="sbtn" data-act="tPlus5">+5분</button>';
+  h += '<button type="button" class="sbtn accent" data-act="tEnd">종료 &amp; 기록</button>';
+  h += '</div>';
+  h += '<div class="ttools">';
+  h += '<button type="button" class="toolbtn" data-act="zenEnter"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>전체화면</button>';
+  h += '<button type="button" class="toolbtn" data-act="toggleAwake" aria-pressed="' + !!T.keepAwake + '">화면 켜두기' + (T.keepAwake ? ' 켬' : '') + '</button>';
+  h += '</div>';
+  h += '</div>';
+  /* focus settings card (mode · preset · custom minutes) */
+  h += '<div class="tmcard tconf">';
+  h += '<div class="tseg" role="group" aria-label="모드 선택">' +
+    '<button type="button" class="tsegbtn' + (T.mode === 'timer' ? ' on' : '') + '" data-act="tMode" data-mode="timer" aria-pressed="' + (T.mode === 'timer') + '">타이머</button>' +
+    '<button type="button" class="tsegbtn' + (T.mode === 'stopwatch' ? ' on' : '') + '" data-act="tMode" data-mode="stopwatch" aria-pressed="' + (T.mode === 'stopwatch') + '">스톱워치</button></div>';
+  if(T.mode === 'timer'){
+    h += '<div class="tpresets" role="group" aria-label="프리셋">';
+    PRESETS.forEach(function(pm){
+      var lbl = pm === 120 ? '2시간' : pm === 180 ? '3시간' : pm + '분';
+      var on = T.presetMin === pm;
+      h += '<button type="button" class="pchip' + (on ? ' on' : '') + '" data-act="tPreset" data-min="' + pm + '" aria-pressed="' + on + '">' + lbl + '</button>';
+    });
+    h += '</div>';
+    h += '<div class="tadj">' +
+      '<button type="button" class="adjbtn" data-act="tMinus" aria-label="5분 빼기">−5</button>' +
+      '<label class="tcbox"><input type="number" id="customMin" inputmode="numeric" min="1" max="600" step="1" value="' + T.presetMin + '" aria-label="분 직접 입력"><span>분</span></label>' +
+      '<button type="button" class="adjbtn" data-act="tPlus" aria-label="5분 더하기">+5</button></div>';
+  }
+  h += '</div>';
+  h += '</div>';
+  return h;
+}
+
+function zenHTML(){
+  var tr = timerTrack(), c = catOf(tr);
+  var focus = timerFocusText();
+  var now = new Date();
+  var st = timerStatusInfo(T);
+  var gi = goInfo();
+  var h = '<div class="zen" role="region" aria-label="전체화면 집중 모드">';
+  h += '<div class="zen-top">';
+  h += '<button type="button" class="zen-back" data-act="zenExit">‹ 돌아가기</button>';
+  h += '<button type="button" class="toolbtn zenawake" data-act="toggleAwake" aria-pressed="' + !!T.keepAwake + '">화면 켜두기' + (T.keepAwake ? ' 켬' : '') + '</button>';
+  h += '</div>';
+  h += '<div class="zen-act"><span class="zcat ' + c.id + '">' + c.num + ' ' + esc(c.name) + '</span> · ' + esc(tr ? tr.name : '트랙 없음') + (focus ? ' · ' + esc(focus) : '') + '</div>';
+  h += '<div class="ringwrap">' + ringSVG() +
+    '<div class="tcenter"><span class="ttime" id="tTime">' + timerDigits(T, now.getTime()) + '</span>' +
+    '<span class="tstatus ' + st.cls + '" id="tStatus" role="status"><span class="dot" aria-hidden="true"></span>' + st.txt + '</span></div></div>';
+  h += timerDoneHTML();
+  h += '<div class="zen-clock"><b id="tClock">' + two(now.getHours()) + ':' + two(now.getMinutes()) + '</b><span>' + timerDateLine() + '</span></div>';
+  h += '<div class="zen-btns">';
+  h += '<button type="button" class="zen-btn pri ' + gi.cls + '" data-act="' + gi.act + '">' + gi.txt + '</button>';
+  h += '<button type="button" class="zen-btn sec" data-act="tEnd"' + (T.status === 'idle' ? ' disabled' : '') + '>종료</button>';
+  h += '</div>';
+  h += '</div>';
+  return h;
+}
+
+/* ---- timer completion / record ---- */
+function finishTimer(opts){
+  opts = opts || {};
+  var now = Date.now();
+  var totalSec = T.presetMin * 60;
+  var tr = timerTrack();
+  var label = timerFocusText();
+  if(!T.recordedId){
+    var s = addFocusSession({ day: T.day, trackId: T.trackId, trackName: tr ? tr.name : '', cat: tr ? tr.cat : '', label: label, sec: totalSec, mode: 'timer',
+      startedAt: (T.endsAt || now) - totalSec * 1000, endedAt: T.endsAt || now, auto: true });
+    T.recordedId = s.id;
+  }
+  T.status = 'done'; T.completedAt = T.endsAt || now; T.doneSec = totalSec; T.doneMin = Math.round(totalSec / 60);
+  T.endsAt = null; T.startedAt = null; T.pausedRemaining = 0; T.accumMs = 0;
+  timerSave();
+  wakeRelease();
+  if(opts.silent) return;
+  timerChime();
+  if(S.view === 'timer'){ render({keep:true}); }
+  else {
+    toast('집중 완료! +' + T.doneMin + '분 기록');
+    if(S.view === 'week') render({keep:true});
+  }
+}
+
+function timerLoop(){
+  if(!T) return;
+  var now = Date.now();
+  if(T.status === 'running' && T.mode === 'timer' && T.endsAt != null && now >= T.endsAt){
+    finishTimer({});
+    return;
+  }
+  timerPaint(now);
+}
+function timerPaint(now){
+  if(S.view !== 'timer') return;
+  var ds = timerDigits(T, now);
+  var el = document.getElementById('tTime');
+  if(el && el.textContent !== ds) el.textContent = ds;
+  var ring = document.getElementById('tRing');
+  if(ring){
+    var off = timerRingOffset(now);
+    if(ring.getAttribute('stroke-dashoffset') !== off) ring.setAttribute('stroke-dashoffset', off);
+  }
+  var ck = document.getElementById('tClock');
+  if(ck){
+    var d = new Date(now);
+    var s = two(d.getHours()) + ':' + two(d.getMinutes());
+    if(ck.textContent !== s) ck.textContent = s;
+  }
+}
+
+function timerInit(){
+  T = timerNorm(jget(TKEY, null));
+  var td = todayDay();
+  if(T.status === 'idle' && td != null && T.day !== td){ T.day = td; T.taskId = null; }
+  timerEnsure();
+  if(T.status === 'running' && T.mode === 'timer' && T.endsAt != null && Date.now() >= T.endsAt){
+    finishTimer({silent:true});
+  } else {
+    timerSave();
+  }
+  if(T.status === 'running') wakeAcquire();
+  if(timerInt == null) timerInt = setInterval(timerLoop, 250);
+}
+function timerReload(){
+  wakeRelease();
+  T = timerNorm(jget(TKEY, null));
+  timerEnsure();
+  timerSave();
+}
+function timerOnOpen(){
+  if(!T) return;
+  var td = todayDay();
+  if(T.status === 'idle' && td != null && T.day !== td){ T.day = td; T.taskId = null; }
+  timerEnsure();
+  timerSave();
+}
+
+/* ============================================================
    ACTIONS
    ============================================================ */
 function resetView(){
   var td = todayDay();
   S.view = 'days'; S.day = null; S.track = null; S.editing = null; S.confirm = null; S.planTab = 'goals';
+  S.tArm = false; S.tShowAll = false;
   S.months = {};
   if(td){ S.month = monthOfDay(td); S.months[S.month] = 1; }
   else { S.month = 1; S.months[1] = 1; }
@@ -1325,7 +1918,9 @@ function handleClick(e){
   switch(act){
     case 'tab': {
       var tab = d.tab;
-      S.view = tab; S.editing = null; S.confirm = null;
+      if(T && T.zen && tab !== 'timer'){ T.zen = false; timerSave(); }
+      S.view = tab; S.editing = null; S.confirm = null; S.tArm = false;
+      if(tab === 'timer') timerOnOpen();
       if(tab === 'days'){ render({scrollToDay: null}); }
       else render({});
       break;
@@ -1541,6 +2136,195 @@ function handleClick(e){
       location.reload();
       break;
     }
+    /* ---------- TIMER (V3.2) ---------- */
+    case 'startTimerFromTrack': {
+      var tS = getTrack(S.track);
+      if(!tS || S.day == null) break;
+      var busyS = T.status === 'running' || (T.status === 'paused' && timerElapsedMs(T, Date.now()) >= 60000);
+      if(busyS){
+        S.view = 'timer'; render({}); toast('이미 진행 중인 타이머가 있어요');
+        break;
+      }
+      var mS = dayMeta(S.day, tS.id);
+      var firstS = null;
+      for(var iS = 0; iS < mS.tasks.length; iS++){ if(!mS.tasks[iS].done){ firstS = mS.tasks[iS]; break; } }
+      timerResetState();
+      T.day = S.day; T.trackId = tS.id; T.taskId = firstS ? firstS.id : null; T.label = ''; T.zen = false;
+      timerSave();
+      S.view = 'timer'; S.editing = null; S.confirm = null; S.tArm = false;
+      render({});
+      break;
+    }
+    case 'tStart': {
+      if(!T) break;
+      var nowT = Date.now();
+      if(T.status === 'paused'){
+        if(T.mode === 'timer'){ T.endsAt = nowT + Math.max(0, T.pausedRemaining || 0); T.pausedRemaining = null; }
+        else { T.startedAt = nowT; }
+        T.status = 'running';
+      } else if(T.status === 'idle' || T.status === 'done'){
+        timerResetState();
+        T.status = 'running'; T.startedAt = nowT;
+        if(T.mode === 'timer') T.endsAt = nowT + T.presetMin * 60000;
+      }
+      S.tArm = false;
+      timerSave(); wakeAcquire(); render({keep:true});
+      break;
+    }
+    case 'tRestart': {
+      if(!T) break;
+      timerResetState();
+      var nowTR = Date.now();
+      T.status = 'running'; T.startedAt = nowTR;
+      if(T.mode === 'timer') T.endsAt = nowTR + T.presetMin * 60000;
+      S.tArm = false;
+      timerSave(); wakeAcquire(); render({keep:true});
+      break;
+    }
+    case 'tPause': {
+      if(!T || T.status !== 'running') break;
+      var nowTP = Date.now();
+      if(T.mode === 'timer'){ T.pausedRemaining = Math.max(0, T.endsAt - nowTP); T.endsAt = null; }
+      else { T.accumMs += Math.max(0, nowTP - T.startedAt); T.startedAt = null; }
+      T.status = 'paused';
+      S.tArm = false;
+      timerSave(); wakeRelease(); render({keep:true});
+      break;
+    }
+    case 'tReset': {
+      if(!T) break;
+      if(T.status === 'idle'){ render({keep:true}); break; }
+      var elR = timerElapsedMs(T, Date.now());
+      if(T.status !== 'done' && elR >= 60000 && !S.tArm){
+        S.tArm = true; render({keep:true}); toast('한 번 더 누르면 초기화돼요 · 기록되지 않아요');
+        break;
+      }
+      S.tArm = false; timerResetState(); timerSave(); wakeRelease(); render({keep:true});
+      toast('타이머를 초기화했어요');
+      break;
+    }
+    case 'tPlus5': {
+      if(!T || T.mode !== 'timer') break;
+      if(T.status === 'running'){ T.endsAt += 300000; T.presetMin = Math.min(600, T.presetMin + 5); }
+      else if(T.status === 'paused'){ T.pausedRemaining += 300000; T.presetMin = Math.min(600, T.presetMin + 5); }
+      else if(T.status === 'idle'){ T.presetMin = Math.min(600, T.presetMin + 5); }
+      else break;
+      S.tArm = false;
+      timerSave(); render({keep:true}); toast('+5분');
+      break;
+    }
+    case 'tEnd': {
+      if(!T) break;
+      var nowTE = Date.now();
+      var elE = timerElapsedMs(T, nowTE);
+      var wasDoneE = T.status === 'done';
+      if(wasDoneE || elE < 60000){
+        if(!wasDoneE) toast('1분 이상 집중하면 기록돼요');
+        timerResetState(); timerSave(); wakeRelease(); render({keep:true});
+        break;
+      }
+      var trE = timerTrack();
+      var sE = addFocusSession({ day: T.day, trackId: T.trackId, trackName: trE ? trE.name : '', cat: trE ? trE.cat : '', label: timerFocusText(), sec: elE / 1000, mode: T.mode, startedAt: nowTE - elE, endedAt: nowTE, auto: false });
+      var minE = sE.min;
+      timerResetState(); timerSave(); wakeRelease(); render({keep:true});
+      toast('집중 ' + minE + '분 기록 완료');
+      break;
+    }
+    case 'tMode': {
+      if(!T) break;
+      var mE2 = d.mode === 'stopwatch' ? 'stopwatch' : 'timer';
+      if(mE2 === T.mode) break;
+      if(T.status === 'running' || T.status === 'paused'){ toast('진행 중에는 모드를 바꿀 수 없어요 · 먼저 종료하거나 초기화'); break; }
+      T.mode = mE2; timerResetState(); timerSave(); render({keep:true});
+      break;
+    }
+    case 'tPreset': {
+      if(!T) break;
+      if(T.status === 'running' || T.status === 'paused'){ toast('진행 중에는 프리셋을 바꿀 수 없어요'); break; }
+      var pmE = +d.min;
+      if(!(pmE >= 1 && pmE <= 600)) break;
+      T.presetMin = pmE; timerResetState(); timerSave(); render({keep:true});
+      break;
+    }
+    case 'tMinus':
+    case 'tPlus': {
+      if(!T) break;
+      if(T.status === 'running' || T.status === 'paused'){ toast('진행 중에는 시간을 조정할 수 없어요'); break; }
+      T.presetMin = Math.max(1, Math.min(600, T.presetMin + (act === 'tPlus' ? 5 : -5)));
+      timerResetState(); timerSave(); render({keep:true});
+      break;
+    }
+    case 'tTrack': {
+      if(!T) break;
+      if(T.status === 'running' || T.status === 'paused'){ toast('진행 중에는 트랙을 바꿀 수 없어요'); break; }
+      var tidE = d.track;
+      if(!getTrack(tidE)) break;
+      if(T.trackId !== tidE || T.status === 'done'){
+        T.trackId = tidE; T.taskId = null; T.label = ''; timerResetState();
+      }
+      timerSave(); render({keep:true});
+      break;
+    }
+    case 'tShowAll': {
+      S.tShowAll = !S.tShowAll; render({keep:true});
+      break;
+    }
+    case 'tTask': {
+      if(!T) break;
+      var tkid = d.id;
+      T.taskId = (T.taskId === tkid) ? null : tkid;
+      if(T.taskId) T.label = '';
+      if(T.status === 'done') timerResetState();
+      timerSave();
+      if(T.taskId){
+        var mTK = dayMeta(T.day, T.trackId);
+        mTK.tasks.forEach(function(x){ if(x.id === tkid) toast('지금 하는 일 · ' + x.text); });
+      }
+      render({keep:true});
+      break;
+    }
+    case 'toggleAwake': {
+      if(!T) break;
+      T.keepAwake = !T.keepAwake;
+      timerSave();
+      if(T.keepAwake){
+        if(!wakeSupported()) toast('이 브라우저는 화면 켜두기를 지원하지 않아요');
+        else if(T.status === 'running'){ wakeAcquire(); toast('집중하는 동안 화면을 켜둘게요'); }
+        else toast('시작하면 화면을 켜둘게요');
+      } else { wakeRelease(); toast('화면 켜두기 꺼짐'); }
+      render({keep:true});
+      break;
+    }
+    case 'zenEnter': {
+      if(!T) break;
+      T.zen = true; timerSave(); render({});
+      try{ var de = document.documentElement; if(de.requestFullscreen && !document.fullscreenElement){ var prF = de.requestFullscreen(); if(prF && prF.catch) prF.catch(function(){}); } }catch(e){}
+      break;
+    }
+    case 'zenExit': {
+      if(!T) break;
+      T.zen = false; timerSave(); render({keep:true});
+      try{ if(document.fullscreenElement && document.exitFullscreen){ var prX = document.exitFullscreen(); if(prX && prX.catch) prX.catch(function(){}); } }catch(e){}
+      break;
+    }
+    case 'tDoneTask': {
+      if(!T || !T.taskId) break;
+      var mD = dayMeta(T.day, T.trackId);
+      var tkD = null;
+      mD.tasks.forEach(function(x){ if(x.id === T.taskId) tkD = x; });
+      if(tkD && !tkD.done){
+        var wasD = isCompleteDay(T.day);
+        tkD.done = true; saveMeta(T.day, T.trackId, mD);
+        T.taskId = null;
+        timerSave();
+        render({keep:true});
+        toast('할 일 완료 ✓');
+        if(T.day && isCompleteDay(T.day) && !wasD){ S.day = T.day; openClear(T.day); }
+      } else {
+        toast('연결된 할 일이 없어요');
+      }
+      break;
+    }
   }
 }
 
@@ -1557,6 +2341,11 @@ function handleTrackDeleteConfirm(id){
     }
     keys.forEach(function(k){ localStorage.removeItem(k); });
   }catch(err){}
+  if(T && T.trackId === id){
+    if(T.status === 'running' || T.status === 'paused'){ timerResetState(); wakeRelease(); }
+    T.trackId = null; T.taskId = null;
+    timerEnsure(); timerSave();
+  }
   S.confirm = null;
   render({keep:true});
   toast('트랙을 삭제했어요');
@@ -1647,6 +2436,26 @@ function handleInput(e){
     var p4 = plan();
     p4.donts.forEach(function(x){ if(x.id === d.id) x.text = el.value; });
     savePlan(p4);
+  } else if(b === 'focusLabel'){
+    if(!T) return;
+    T.label = el.value.slice(0, 60);
+    if(T.label.trim()){
+      T.taskId = null;
+      var onChips = document.querySelectorAll('.fchip.on');
+      for(var ci = 0; ci < onChips.length; ci++){
+        onChips[ci].classList.remove('on');
+        onChips[ci].setAttribute('aria-pressed', 'false');
+        var ck = onChips[ci].querySelector('.tick');
+        if(ck && ck.parentNode) ck.parentNode.removeChild(ck);
+      }
+    }
+    var ft = document.getElementById('tFocusText');
+    if(ft){
+      var txtF = timerFocusText();
+      ft.textContent = txtF || '할 일을 고르거나 한 줄로 적어 보세요';
+      if(txtF) ft.classList.remove('empty'); else ft.classList.add('empty');
+    }
+    timerSave();
   }
 }
 
@@ -1658,6 +2467,13 @@ function handleChange(e){
   if(t.id === 'weekSelect'){
     S.week = +t.value;
     render({});
+  } else if(t.id === 'customMin'){
+    if(!T) return;
+    if(T.status === 'running' || T.status === 'paused'){ toast('진행 중에는 시간을 조정할 수 없어요'); t.value = T.presetMin; return; }
+    var v = parseInt(t.value, 10);
+    if(!isFinite(v)) v = T.presetMin;
+    v = Math.max(1, Math.min(600, v));
+    T.presetMin = v; timerResetState(); timerSave(); render({keep:true});
   } else if(t.id === 'importFile'){
     var file = t.files && t.files[0];
     if(file) handleImport(file);
@@ -1672,15 +2488,19 @@ function exportJSON(){
   try{
     for(var i = 0; i < localStorage.length; i++){
       var k = localStorage.key(i);
-      if(k && k.indexOf(P) === 0 && k !== SEED){
+      /* ca3:timer is live device state (running countdown) — not part of the backup */
+      if(k && k.indexOf(P) === 0 && k !== SEED && k !== P + TKEY){
         data[k] = JSON.parse(localStorage.getItem(k));
       }
     }
   }catch(err){}
+  /* V3.2: always carry the focus-session log (ca3:focus) in the backup */
+  data[P + FKEY] = focusList();
   var out = {
     schema: 'come-alive-v3',
     app: 'COME ALIVE',
     version: 3,
+    appVersion: '3.2',
     exportedAt: new Date().toISOString(),
     data: data
   };
@@ -1717,6 +2537,7 @@ function handleImport(file){
       });
       localStorage.setItem(SEED, '1');
       resetView();
+      timerReload();
       render({scrollToDay: null});
       toast('백업을 불러왔어요');
     }catch(err){
@@ -1749,6 +2570,7 @@ function setupSW(){
 function init(){
   seed();
   resetView();
+  timerInit();
   document.addEventListener('click', function(e){
     if(e.target.closest && e.target.closest('[data-act="delTrack"]')){
       var b = e.target.closest('[data-act="delTrack"]');
@@ -1765,7 +2587,13 @@ function init(){
   document.addEventListener('input', handleInput);
   document.addEventListener('change', handleChange);
   document.addEventListener('keydown', function(e){
-    if((e.key === 'Escape' || e.key === 'Esc') && CLEAR.active){ e.preventDefault(); closeClear(); }
+    if((e.key === 'Escape' || e.key === 'Esc')){
+      if(CLEAR.active){ e.preventDefault(); closeClear(); }
+      else if(S.view === 'timer' && T && T.zen){ e.preventDefault(); T.zen = false; timerSave(); render({keep:true}); }
+    }
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden){ timerLoop(); wakeAcquire(); }
   });
   var td0 = todayDay();
   render(td0 != null ? {scrollToDay: td0} : {});
