@@ -224,6 +224,13 @@ textarea[data-bind]{min-height:66px;line-height:1.5}
 .addform input[type=text]{flex:1;min-width:0;min-height:48px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:0 14px;color:var(--ink);font-size:15px}
 .addform button{min-height:48px;padding:0 16px;border-radius:14px;background:var(--blue-btn);color:#fff;font-weight:700;flex:0 0 auto}
 .emptyline{font-size:13.5px;color:var(--muted);padding:6px 4px}
+.emptyset{background-color:#111722;background-image:linear-gradient(180deg,#141B2A,#101622);border:1px dashed #2E3B55;border-radius:18px;padding:18px 16px 16px;margin:10px 0 0;text-align:center}
+.emptyset b{display:block;font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:4px}
+.emptyset p{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.emptyset .btn{min-height:46px;font-size:14px;padding:0 18px}
+.emptybox{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0}
+.emptybox p{margin:0;font-size:13px;color:var(--muted);font-weight:600;min-width:0}
+.emptybox .softbtn{margin-left:0;flex:0 0 auto}
 
 /* ---------- page header ---------- */
 .pagetop{display:flex;align-items:baseline;gap:10px;padding:18px 2px 4px}
@@ -284,18 +291,35 @@ select{appearance:none;-webkit-appearance:none;background-color:var(--surface);b
 .delbtn.armed{background:#3a1418;border-color:var(--danger);color:var(--danger)}
 .planhint{font-size:13px;color:var(--muted);margin:2px 2px 12px}
 
-/* ---------- SETUP ---------- */
+/* ---------- SETUP (V3.3 — track add / edit / delete) ---------- */
 .setcat{font-size:12.5px;font-weight:800;color:var(--muted);margin:16px 2px 6px}
+.setcat-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 6px;min-height:44px}
+.addpill{min-height:44px;min-width:44px;padding:0 13px;border-radius:999px;background:var(--surface);border:1px solid #2b4470;color:var(--sky2);font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;white-space:nowrap}
+.addpill.on{background:var(--blue-btn);border-color:var(--blue-btn);color:#fff}
+.addpill:active{transform:scale(.97)}
 .setrow{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:8px}
-.sethead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;gap:8px}
+.sethead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+.settl{min-width:0;display:flex;flex-direction:column;gap:1px}
 .setname{font-weight:700;font-size:15px;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
-.setmeta{font-size:12px;color:var(--muted);flex:0 0 auto}
+.setmeta{font-size:12px;color:var(--muted)}
+.setacts{display:flex;gap:6px;flex:0 0 auto}
+.tbtn{min-height:44px;min-width:44px;padding:0 11px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);color:var(--ink2);font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.tbtn.edit{color:var(--sky2)}
+.tbtn.armed{background:#3a1418;border-color:var(--danger);color:var(--danger)}
+.tbtn:active{transform:scale(.97)}
 .wdchips{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.wdchip{min-height:44px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);color:var(--ink2);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.wdchip{min-height:44px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);color:var(--ink2);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;min-width:0}
 .wdchip.on{background:var(--blue-btn);border-color:var(--blue-btn);color:#fff}
-.srow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
-.srow input{flex:1;min-width:0;min-height:46px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:0 12px;color:var(--ink);font-size:14px}
-.srow select{flex:0 0 96px;min-width:0;font-size:13px;padding:0 28px 0 10px;background-position:right 8px center}
+.fld{display:block;margin-bottom:8px;min-width:0}
+.fld>span{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px}
+.fld input[type=text]{width:100%;min-height:46px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:0 12px;color:var(--ink);font-size:15px}
+.fld select{width:100%;min-height:46px;font-size:14px;padding:0 30px 0 12px;background-position:right 10px center;border-radius:12px;flex:none}
+.erow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.erow .fld{flex:1 1 120px;margin-bottom:0}
+.setadd{border-color:#2b4470}
+.setempty{background:var(--surface);border:1px dashed var(--line);border-radius:16px;padding:13px 12px;margin:0 0 8px;text-align:center;font-size:13px;color:var(--ink2)}
+.setempty b{color:var(--sky2);font-weight:800}
+.btn.ghost.armed{background:#3a1418;border-color:var(--danger);color:var(--danger)}
 .btnrow{display:flex;gap:8px;flex-wrap:wrap}
 .btn{min-height:48px;padding:0 16px;border-radius:14px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .btn.primary{background:var(--blue-btn);color:#fff}
@@ -758,6 +782,9 @@ var S = {
   planTab: 'goals',
   editing: null,
   confirm: null,
+  editTrack: null,
+  addCat: null,
+  newWd: null,
   tArm: false,
   tShowAll: false
 };
@@ -788,8 +815,13 @@ function daysHTML(){
   var ys = yearStats();
   var streak = currentStreak(ys.flags);
   var activeDay = td != null ? td : firstIncomplete(ys.flags);
-  var h = '<header class="topbar"><div class="brand"><img src="icon.svg" alt=""><span>COME ALIVE</span></div><span class="ver">v3.2</span></header>';
+  var allTs = tracks();
+  var h = '<header class="topbar"><div class="brand"><img src="icon.svg" alt=""><span>COME ALIVE</span></div><span class="ver">v3.3</span></header>';
   h += hudHTML(ys, streak);
+  if(!allTs.length){
+    h += '<div class="emptyset"><b>트랙이 모두 삭제됐어요</b><p>SETUP에서 새 트랙을 추가하거나 기본 7개 트랙을 복원하면 2027 성장 지도가 다시 열려요.</p><button type="button" class="btn primary" data-act="gotoSetup">SETUP에서 트랙 관리하기</button></div>';
+    return h;
+  }
   h += '<nav class="monthbar" aria-label="월 선택">';
   h += '<button type="button" class="mpill" data-act="jumpToday">오늘</button>';
   for(var m = 1; m <= 12; m++){
@@ -928,8 +960,9 @@ function dayProgressHTML(n){
   var s = daySummary(n);
   var p = s.total ? Math.round(s.done / s.total * 100) : 0;
   var clear = s.total > 0 && s.done === s.total;
+  var none = s.total === 0;
   var h = '<div class="dayprog' + (clear ? ' clear' : '') + '" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + p + '" aria-label="DAY 진행률">';
-  h += '<div class="dprow"><span class="dplab">' + (clear ? '100% DAY CLEAR!' : '완료 ' + s.done + ' / ' + s.total) + '</span><span class="dppct">' + (clear ? '✓' : p + '%') + '</span></div>';
+  h += '<div class="dprow"><span class="dplab">' + (clear ? '100% DAY CLEAR!' : none ? '활성 트랙 없음' : '완료 ' + s.done + ' / ' + s.total) + '</span><span class="dppct">' + (clear ? '✓' : none ? '—' : p + '%') + '</span></div>';
   h += '<div class="dpbar"><i style="width:' + p + '%"></i></div></div>';
   return h;
 }
@@ -950,6 +983,10 @@ function dayHTML(){
   h += '</details>';
 
   var ts = tracks();
+  if(!ts.length){
+    h += '<div class="emptyset"><b>트랙이 없어요</b><p>SETUP에서 트랙을 추가하면 오늘의 할 일이 여기에 나타나요.</p><button type="button" class="btn primary" data-act="gotoSetup">SETUP에서 트랙 추가하기</button></div>';
+    return h;
+  }
   CATS.forEach(function(c){
     var list = ts.filter(function(t){ return t.cat === c.id; });
     if(!list.length) return;
@@ -1075,6 +1112,9 @@ function weekHTML(){
   }
   h += '</section>';
 
+  if(!ts.length){
+    h += '<div class="emptyset"><b>트랙이 모두 삭제됐어요</b><p>SETUP에서 트랙을 추가하거나 기본 7개 트랙을 복원하면 주간 현황이 다시 표시돼요. 지금까지의 집중 기록은 위에 그대로 남아 있어요.</p><button type="button" class="btn primary" data-act="gotoSetup">SETUP에서 트랙 관리하기</button></div>';
+  } else {
   /* 1. STUDY */
   var studyTs = ts.filter(function(t){ return t.mode === 'study'; });
   var allT = 0, allD = 0;
@@ -1085,9 +1125,14 @@ function weekHTML(){
     studyRows += '<div class="wrow"><div class="wrow-h"><b>' + esc(t.name) + '</b><span>' + st.tasksDone + ' / ' + st.tasksTotal + ' 항목 · ' + pct(st.tasksDone, st.tasksTotal) + '%</span></div>';
     studyRows += '<div class="bar"><i style="width:' + pct(st.tasksDone, st.tasksTotal) + '%"></i></div>' + weekDots(t, wk) + '</div>';
   });
-  if(!studyTs.length) studyRows = '<p class="emptyline">공부 트랙이 없어요.</p>';
-  h += '<section class="wcard" id="wStudy"><h2>공부 완료 현황</h2>' + studyRows;
-  h += '<div class="wtotal"><span>전체 체크</span><span><b>' + allD + ' / ' + allT + '</b> 항목 · <b>' + pct(allD, allT) + '%</b></span></div></section>';
+  h += '<section class="wcard" id="wStudy"><h2>공부 완료 현황</h2>';
+  if(studyTs.length){
+    h += studyRows;
+    h += '<div class="wtotal"><span>전체 체크</span><span><b>' + allD + ' / ' + allT + '</b> 항목 · <b>' + pct(allD, allT) + '%</b></span></div>';
+  } else {
+    h += emptyRowHTML('공부 트랙이 없어요.');
+  }
+  h += '</section>';
 
   /* 2. BUSINESS */
   var bizTs = ts.filter(function(t){ return t.mode === 'business'; });
@@ -1096,8 +1141,7 @@ function weekHTML(){
     var st = trackWeekStats(t, wk);
     bizRows += '<div class="wrow"><div class="wrow-h"><b>' + esc(t.name) + '</b><span>2시간 완료 ' + st.timeDays + '일 / ' + st.activeDays + '일 · 미션 ' + st.tasksDone + '/' + st.tasksTotal + '</span></div>' + weekDots(t, wk) + '</div>';
   });
-  if(!bizTs.length) bizRows = '<p class="emptyline">사업 트랙이 없어요.</p>';
-  h += '<section class="wcard" id="wBiz"><h2>사업 실행 현황</h2>' + bizRows + '</section>';
+  h += '<section class="wcard" id="wBiz"><h2>사업 실행 현황</h2>' + (bizTs.length ? bizRows : emptyRowHTML('사업 트랙이 없어요.')) + '</section>';
 
   /* 3. MARKETING · ONLINE posts */
   var pubTs = ts.filter(function(t){ return t.mode === 'publish'; });
@@ -1108,9 +1152,14 @@ function weekHTML(){
     totalPosts += st.posts;
     pubRows += '<div class="wrow"><div class="wrow-h"><b>' + esc(t.name) + '</b><span>' + st.posts + '개 · 실행 ' + st.timeDays + '/' + st.activeDays + '일</span></div>' + weekDots(t, wk) + '</div>';
   });
-  if(!pubTs.length) pubRows = '<p class="emptyline">게시 트랙이 없어요.</p>';
   h += '<section class="wcard" id="wPosts"><h2>마케팅 · 온라인 게시 현황</h2>';
-  h += '<div class="bigsum"><b id="weekTotalPosts">' + totalPosts + '</b><span>이번 주 총 게시</span></div>' + pubRows + '</section>';
+  if(pubTs.length){
+    h += '<div class="bigsum"><b id="weekTotalPosts">' + totalPosts + '</b><span>이번 주 총 게시</span></div>' + pubRows;
+  } else {
+    h += emptyRowHTML('게시 트랙이 없어요.');
+  }
+  h += '</section>';
+  }
 
   /* 4. Sunday review memo */
   var note = jget('week:' + S.week, {});
@@ -1175,43 +1224,85 @@ function planHTML(){
    ============================================================ */
 function setupHTML(){
   var ts = tracks();
-  var h = '<header class="pagetop"><h1>SETUP</h1><p>요일 설정 · 백업</p><span class="ver" style="margin-left:auto">v3.2</span></header>';
+  var h = '<header class="pagetop"><h1>SETUP</h1><p>트랙 · 요일 · 백업</p><span class="ver" style="margin-left:auto">v3.3</span></header>';
 
   CATS.forEach(function(c){
     var list = ts.filter(function(t){ return t.cat === c.id; });
-    if(!list.length) return;
-    h += '<div class="setcat">' + c.num + ' · ' + c.name + ' ' + c.en + '</div>';
-    list.forEach(function(t){
-      h += '<div class="setrow" data-set-track="' + esc(t.id) + '">';
-      h += '<div class="sethead"><span class="setname">' + esc(t.name) + '</span><span class="setmeta">' + MODE_LABEL[t.mode] + '</span></div>';
-      h += '<div class="wdchips">';
-      [1,2,3,4,5,6,0].forEach(function(w){
-        var on = !!t.wd[w];
-        h += '<button type="button" class="wdchip' + (on ? ' on' : '') + '" data-act="toggleWd" data-track="' + esc(t.id) + '" data-wd="' + w + '" aria-pressed="' + on + '" aria-label="' + esc(t.name) + ' ' + WD[w] + '요일">' + WD[w] + '</button>';
-      });
-      h += '</div>';
-      if(t.custom){
-        var armed = S.confirm === 'tr:' + t.id;
-        h += '<div style="display:flex;justify-content:flex-end;margin-top:8px"><button type="button" class="delbtn' + (armed ? ' armed' : '') + '" data-act="delTrack" data-id="' + esc(t.id) + '">' + (armed ? '정말 삭제' : '트랙 삭제') + '</button></div>';
-      }
-      h += '</div>';
-    });
+    var adding = S.addCat === c.id;
+    h += '<div class="setsec" data-cat="' + c.id + '">';
+    h += '<div class="setcat setcat-h"><span>' + c.num + ' · ' + c.name + ' ' + c.en + '</span>';
+    h += '<button type="button" class="addpill' + (adding ? ' on' : '') + '" data-act="openAdd" data-cat="' + c.id + '" aria-expanded="' + adding + '" aria-label="' + c.name + ' 트랙 추가">+ 추가</button></div>';
+    if(adding) h += setAddHTML(c);
+    list.forEach(function(t){ h += setTrackHTML(t); });
+    if(!list.length && !adding) h += '<p class="setempty"><b>+ 추가</b>를 눌러 ' + c.name + ' 트랙을 만들어 보세요.</p>';
+    h += '</div>';
   });
-
-  h += '<div class="setcat">트랙 추가</div>';
-  h += '<form class="setrow" data-form="addTrack" autocomplete="off">';
-  h += '<div class="srow"><input type="text" name="name" placeholder="트랙 이름 (예: 운동)" maxlength="30"></div>';
-  h += '<div class="srow"><select name="cat" aria-label="카테고리"><option value="study">공부</option><option value="business">사업</option><option value="online">온라인</option></select>';
-  h += '<select name="mode" aria-label="방식"><option value="study">체크리스트</option><option value="business">2시간 집중</option><option value="publish">게시 카운트</option></select></div>';
-  h += '<div class="btnrow"><button type="submit" class="btn primary" style="flex:1">트랙 추가</button></div></form>';
 
   h += '<div class="setcat">데이터 백업 · 복원</div>';
   h += '<div class="btnrow" style="margin-bottom:4px">';
   h += '<button type="button" class="btn ghost" data-act="export" style="flex:1">JSON 내보내기</button>';
   h += '<label class="btn ghost" style="flex:1">JSON 가져오기<input type="file" id="importFile" accept="application/json,.json" hidden></label>';
   h += '</div>';
+  var armedR = S.confirm === 'restore:def';
+  h += '<button type="button" class="btn ghost' + (armedR ? ' armed' : '') + '" data-act="restoreDefaults" style="width:100%;margin-top:8px">' + (armedR ? '복원 확인?' : '기본 7개 트랙 복원') + '</button>';
+  h += '<p class="note">기본 7개 트랙(영어·심리학·제품·마케팅·MOLP STUDIO·무구록·MOLP 인스타) 중 빠진 것만 다시 추가해요. 할 일과 집중 기록은 지우지 않아요.</p>';
   h += '<p class="note">데이터는 이 기기에만 저장돼요 (localStorage). 이전 버전(ca_*) 데이터는 지우지 않고 그대로 보존돼요.</p>';
-  h += '<p class="note">COME ALIVE v3.2 · 2027 THREE FOCUSES · GAME MAP + FOCUS TIMER</p>';
+  h += '<p class="note">COME ALIVE v3.3 · 2027 THREE FOCUSES · GAME MAP + FOCUS TIMER</p>';
+  return h;
+}
+
+function emptyRowHTML(msg){
+  return '<div class="emptybox"><p>' + msg + '</p><button type="button" class="softbtn" data-act="gotoSetup">SETUP에서 추가</button></div>';
+}
+
+var MODE_OPTS = [['study','체크리스트'],['business','2시간 집중'],['publish','게시 카운트']];
+
+function setTrackHTML(t){
+  var editing = S.editTrack === t.id;
+  var armed = S.confirm === 'tr:' + t.id;
+  var h = '<div class="setrow" data-set-track="' + esc(t.id) + '">';
+  if(editing){
+    h += '<form class="setedit" data-form="editTrack" data-id="' + esc(t.id) + '" autocomplete="off">';
+    h += '<label class="fld"><span>트랙 이름</span><input type="text" name="name" id="editTrackName" value="' + esc(t.name) + '" maxlength="30"></label>';
+    h += '<div class="erow">';
+    h += '<label class="fld"><span>카테고리</span><select name="cat" aria-label="카테고리">';
+    CATS.forEach(function(c){ h += '<option value="' + c.id + '"' + (c.id === t.cat ? ' selected' : '') + '>' + c.num + ' ' + c.name + '</option>'; });
+    h += '</select></label>';
+    h += '<label class="fld"><span>유형</span><select name="mode" aria-label="유형">';
+    MODE_OPTS.forEach(function(mo){ h += '<option value="' + mo[0] + '"' + (mo[0] === t.mode ? ' selected' : '') + '>' + mo[1] + '</option>'; });
+    h += '</select></label></div>';
+    h += '<div class="btnrow"><button type="button" class="btn ghost" data-act="cancelEditTrack" style="flex:1">취소</button><button type="submit" class="btn primary" style="flex:1">저장</button></div>';
+    h += '</form>';
+  } else {
+    h += '<div class="sethead"><div class="settl"><span class="setname">' + esc(t.name) + '</span><span class="setmeta">' + MODE_LABEL[t.mode] + '</span></div>';
+    h += '<div class="setacts">';
+    h += '<button type="button" class="tbtn edit" data-act="editTrack" data-id="' + esc(t.id) + '" aria-label="' + esc(t.name) + ' 수정">수정</button>';
+    h += '<button type="button" class="tbtn del' + (armed ? ' armed' : '') + '" data-act="delTrack" data-id="' + esc(t.id) + '" aria-label="' + esc(t.name) + ' 삭제">' + (armed ? '확인?' : '삭제') + '</button>';
+    h += '</div></div>';
+    h += '<div class="wdchips">';
+    [1,2,3,4,5,6,0].forEach(function(w){
+      var on = !!t.wd[w];
+      h += '<button type="button" class="wdchip' + (on ? ' on' : '') + '" data-act="toggleWd" data-track="' + esc(t.id) + '" data-wd="' + w + '" aria-pressed="' + on + '" aria-label="' + esc(t.name) + ' ' + WD[w] + '요일">' + WD[w] + '</button>';
+    });
+    h += '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+function setAddHTML(c){
+  var h = '<form class="setrow setadd" data-form="addTrack" data-cat="' + c.id + '" autocomplete="off">';
+  h += '<label class="fld"><span>트랙 이름</span><input type="text" name="name" id="addTrackName" placeholder="예: 운동" maxlength="30"></label>';
+  h += '<label class="fld"><span>유형</span><select name="mode" aria-label="유형">';
+  MODE_OPTS.forEach(function(mo){ h += '<option value="' + mo[0] + '">' + mo[1] + '</option>'; });
+  h += '</select></label>';
+  h += '<div class="fld"><span>요일</span><div class="wdchips">';
+  [1,2,3,4,5,6,0].forEach(function(w){
+    var on = !!(S.newWd && S.newWd[w]);
+    h += '<button type="button" class="wdchip' + (on ? ' on' : '') + '" data-act="newWd" data-wd="' + w + '" aria-pressed="' + on + '" aria-label="' + WD[w] + '요일">' + WD[w] + '</button>';
+  });
+  h += '</div></div>';
+  h += '<div class="btnrow"><button type="button" class="btn ghost" data-act="closeAdd" style="flex:1">취소</button><button type="submit" class="btn primary" style="flex:1">트랙 추가</button></div></form>';
   return h;
 }
 
@@ -1731,13 +1822,16 @@ function timerHeadHTML(){
     var active = ts.filter(function(t){ return isActive(t, T.day); });
     var show = S.tShowAll ? ts : active;
     h += '<div class="trkrow" role="group" aria-label="트랙 선택">';
-    if(!show.length) h += '<span class="tip">트랙이 없어요</span>';
+    if(!show.length) h += '<span class="tip">오늘 활성 트랙이 없어요 · 전체를 눌러 고르세요</span>';
     show.forEach(function(t){
       var onT = t.id === T.trackId, rest = !isActive(t, T.day);
       h += '<button type="button" class="trkpill' + (onT ? ' on' : '') + (rest ? ' rest' : '') + '" data-act="tTrack" data-track="' + esc(t.id) + '" aria-pressed="' + onT + '"' + (rest ? ' aria-label="' + esc(t.name) + ' · 오늘 휴식"' : '') + '>' + esc(t.name) + '</button>';
     });
     h += '<button type="button" class="trkpill all' + (S.tShowAll ? ' on' : '') + '" data-act="tShowAll" aria-pressed="' + !!S.tShowAll + '" aria-label="전체 트랙 보기">전체</button>';
     h += '</div>';
+  } else {
+    h += '<p class="tip">트랙이 모두 삭제됐어요 · SETUP에서 트랙을 추가하면 여기서 골라 집중할 수 있어요</p>';
+    h += '<button type="button" class="btn ghost" data-act="gotoSetup" style="width:100%;margin-top:8px">SETUP에서 트랙 추가하기</button>';
   }
   h += '</section>';
   return h;
@@ -1746,7 +1840,7 @@ function timerHeadHTML(){
 function timerHTML(){
   if(!T) return daysHTML();
   if(T.zen) return zenHTML();
-  var h = '<header class="topbar"><div class="brand"><img src="icon.svg" alt=""><span>COME ALIVE</span></div><span class="ver">v3.2</span></header>';
+  var h = '<header class="topbar"><div class="brand"><img src="icon.svg" alt=""><span>COME ALIVE</span></div><span class="ver">v3.3</span></header>';
   h += '<div class="timerwrap">';
   h += timerHeadHTML();
   h += '<div class="tmcard ' + T.status + '">';
@@ -1898,6 +1992,7 @@ function resetView(){
   var td = todayDay();
   S.view = 'days'; S.day = null; S.track = null; S.editing = null; S.confirm = null; S.planTab = 'goals';
   S.tArm = false; S.tShowAll = false;
+  S.editTrack = null; S.addCat = null; S.newWd = null;
   S.months = {};
   if(td){ S.month = monthOfDay(td); S.months[S.month] = 1; }
   else { S.month = 1; S.months[1] = 1; }
@@ -1919,7 +2014,7 @@ function handleClick(e){
     case 'tab': {
       var tab = d.tab;
       if(T && T.zen && tab !== 'timer'){ T.zen = false; timerSave(); }
-      S.view = tab; S.editing = null; S.confirm = null; S.tArm = false;
+      S.view = tab; S.editing = null; S.confirm = null; S.tArm = false; S.editTrack = null; S.addCat = null; S.newWd = null;
       if(tab === 'timer') timerOnOpen();
       if(tab === 'days'){ render({scrollToDay: null}); }
       else render({});
@@ -2082,7 +2177,53 @@ function handleClick(e){
     }
     case 'delTrack': {
       if(S.confirm === 'tr:' + d.id){ S.confirm = null; render({keep:true}); }
-      else { S.confirm = 'tr:' + d.id; render({keep:true}); }
+      else { S.confirm = 'tr:' + d.id; S.editTrack = null; S.addCat = null; render({keep:true}); }
+      break;
+    }
+    case 'openAdd': {
+      var cAdd = d.cat;
+      if(!CATMAP[cAdd]) break;
+      if(S.addCat === cAdd){ S.addCat = null; S.newWd = null; render({keep:true}); break; }
+      S.addCat = cAdd; S.editTrack = null; S.confirm = null;
+      S.newWd = (cAdd === 'study' ? ALL : MWFS).slice();
+      render({keep:true, focusId:'addTrackName'});
+      break;
+    }
+    case 'closeAdd': {
+      S.addCat = null; S.newWd = null;
+      render({keep:true});
+      break;
+    }
+    case 'newWd': {
+      if(!S.newWd) S.newWd = ALL.slice();
+      var wN = +d.wd;
+      S.newWd[wN] = S.newWd[wN] ? 0 : 1;
+      el.classList.toggle('on', !!S.newWd[wN]);
+      el.setAttribute('aria-pressed', S.newWd[wN] ? 'true' : 'false');
+      break;
+    }
+    case 'editTrack': {
+      if(!getTrack(d.id)) break;
+      S.editTrack = d.id; S.addCat = null; S.newWd = null; S.confirm = null;
+      render({keep:true, focusId:'editTrackName'});
+      var ei = document.getElementById('editTrackName');
+      if(ei){ try{ ei.select(); }catch(e){} }
+      break;
+    }
+    case 'cancelEditTrack': {
+      S.editTrack = null;
+      render({keep:true});
+      break;
+    }
+    case 'restoreDefaults': {
+      if(S.confirm === 'restore:def'){ restoreDefaultTracks(); }
+      else { S.confirm = 'restore:def'; S.editTrack = null; S.addCat = null; render({keep:true}); }
+      break;
+    }
+    case 'gotoSetup': {
+      if(T && T.zen){ T.zen = false; timerSave(); }
+      S.view = 'setup'; S.editing = null; S.confirm = null; S.tArm = false; S.editTrack = null; S.addCat = null; S.newWd = null;
+      render({});
       break;
     }
     case 'delIdea': {
@@ -2328,27 +2469,43 @@ function handleClick(e){
   }
 }
 
-/* confirm second tap for delTrack */
+/* confirm second tap for delTrack — removes only the track definition.
+   Per-day task logs (ca3:t:<day>:<id>) and focus sessions (ca3:focus) stay in storage,
+   so restoring a default track brings its history back safely. */
 function handleTrackDeleteConfirm(id){
-  var ts = tracks().filter(function(t){ return t.id !== id; });
+  var all = tracks();
+  var victim = null;
+  all.forEach(function(t){ if(t.id === id) victim = t; });
+  if(!victim){ S.confirm = null; render({keep:true}); return; }
+  var ts = all.filter(function(t){ return t.id !== id; });
   saveTracks(ts);
-  /* remove that track's per-day records */
-  try{
-    var keys = [];
-    for(var i = 0; i < localStorage.length; i++){
-      var k = localStorage.key(i);
-      if(k && k.indexOf(P + 't:') === 0 && k.slice(-(id.length + 1)) === ':' + id) keys.push(k);
-    }
-    keys.forEach(function(k){ localStorage.removeItem(k); });
-  }catch(err){}
+  if(S.editTrack === id) S.editTrack = null;
+  var timerReset = false;
   if(T && T.trackId === id){
-    if(T.status === 'running' || T.status === 'paused'){ timerResetState(); wakeRelease(); }
+    if(T.status !== 'idle'){ timerResetState(); wakeRelease(); timerReset = true; }
     T.trackId = null; T.taskId = null;
     timerEnsure(); timerSave();
   }
   S.confirm = null;
   render({keep:true});
-  toast('트랙을 삭제했어요');
+  toast(victim.name + ' 삭제 완료' + (timerReset ? ' · 타이머 초기화' : ''));
+}
+
+/* restore only the missing default tracks — never touches tasks / focus logs / existing tracks */
+function restoreDefaultTracks(){
+  var ts = tracks();
+  var have = {};
+  ts.forEach(function(t){ have[t.id] = 1; });
+  var added = 0;
+  DEF_TRACKS.forEach(function(dt){
+    if(!have[dt.id]){ ts.push(JSON.parse(JSON.stringify(dt))); added++; }
+  });
+  S.confirm = null;
+  if(!added){ render({keep:true}); toast('기본 트랙 7개가 이미 모두 있어요'); return; }
+  saveTracks(ts);
+  if(T){ timerEnsure(); timerSave(); }
+  render({keep:true});
+  toast('기본 트랙 ' + added + '개를 복원했어요');
 }
 
 /* ============================================================
@@ -2386,14 +2543,39 @@ function handleSubmit(e){
   } else if(kind === 'addTrack'){
     var n4 = f.querySelector('input[name=name]');
     var name = n4 ? n4.value.trim() : '';
-    if(!name){ toast('트랙 이름을 적어 주세요'); return; }
-    var cat = f.querySelector('select[name=cat]').value;
-    var mode = f.querySelector('select[name=mode]').value;
+    if(!name){ toast('트랙 이름을 적어 주세요'); if(n4) n4.focus(); return; }
+    var cat = f.getAttribute('data-cat') || 'study';
+    if(!CATMAP[cat]) cat = 'study';
+    var mode4 = f.querySelector('select[name=mode]').value;
+    if(!MODE_LABEL[mode4]) mode4 = 'study';
+    var wd4 = (S.newWd && S.newWd.length === 7) ? S.newWd.map(function(x){ return x ? 1 : 0; }) : ALL.slice();
+    if(!wd4.some(function(x){ return x; })){ toast('요일을 하나 이상 골라 주세요'); return; }
     var ts = tracks();
-    ts.push({id: 'c' + uid(), cat: cat, name: name, mode: mode, wd: [1,1,1,1,1,1,1], custom: true});
+    ts.push({id: 'c' + uid(), cat: cat, name: name.slice(0, 30), mode: mode4, wd: wd4, custom: true});
     saveTracks(ts);
+    S.addCat = null; S.newWd = null;
+    if(T){ timerEnsure(); timerSave(); }
     render({keep:true});
-    toast('트랙을 추가했어요 · 요일을 골라 보세요');
+    toast('트랙을 추가했어요');
+  } else if(kind === 'editTrack'){
+    var idE = f.getAttribute('data-id');
+    var tsE = tracks();
+    var trE = null;
+    for(var ie = 0; ie < tsE.length; ie++) if(tsE[ie].id === idE) trE = tsE[ie];
+    if(!trE) return;
+    var nmE = f.querySelector('input[name=name]');
+    var nameE = nmE ? nmE.value.trim() : '';
+    if(!nameE){ toast('트랙 이름을 적어 주세요'); if(nmE) nmE.focus(); return; }
+    var catE = f.querySelector('select[name=cat]').value;
+    if(!CATMAP[catE]) catE = trE.cat;
+    var modeE = f.querySelector('select[name=mode]').value;
+    if(!MODE_LABEL[modeE]) modeE = trE.mode;
+    trE.name = nameE.slice(0, 30); trE.cat = catE; trE.mode = modeE;
+    saveTracks(tsE);
+    S.editTrack = null;
+    if(T){ timerEnsure(); timerSave(); }
+    render({keep:true});
+    toast('트랙을 수정했어요');
   }
 }
 
@@ -2500,7 +2682,7 @@ function exportJSON(){
     schema: 'come-alive-v3',
     app: 'COME ALIVE',
     version: 3,
-    appVersion: '3.2',
+    appVersion: '3.3',
     exportedAt: new Date().toISOString(),
     data: data
   };
